@@ -19,6 +19,10 @@ import { type Testimonial } from "@/data/testimonials";
 import { toast } from "sonner";
 import { Trash2, Edit, Plus, LogOut, Lock, Image as ImageIcon, MessageSquare, ShoppingBag, X, Search, ShieldCheck, FolderOpen } from "lucide-react";
 
+// Local admin/admin123 fallback login is disabled for now (insecure on a public site).
+// Flip to true to re-enable it; Supabase login is unaffected.
+const ENABLE_FALLBACK_LOGIN = false;
+
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
@@ -103,7 +107,7 @@ function AdminPage() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const fallbackAuth = sessionStorage.getItem("admin_auth");
-      if (fallbackAuth === "true") {
+      if (ENABLE_FALLBACK_LOGIN && fallbackAuth === "true") {
         setIsLoggedIn(true);
       }
     }
@@ -178,15 +182,17 @@ function AdminPage() {
         toast.error(err.message || "Failed to log in");
       }
     } else {
-      // Local fallback auth
-      if (username === "admin" && password === "admin123") {
+      // Local fallback auth (disabled for now; set ENABLE_FALLBACK_LOGIN = true to re-enable)
+      if (!ENABLE_FALLBACK_LOGIN) {
+        toast.error("Admin login is currently disabled.");
+      } else if (username === "admin" && password === "admin123") {
         setIsLoggedIn(true);
         if (typeof window !== "undefined") {
           sessionStorage.setItem("admin_auth", "true");
         }
         toast.success("Logged in successfully (Fallback)");
       } else {
-        toast.error("Invalid credentials. Try admin / admin123");
+        toast.error("Invalid credentials.");
       }
     }
   };
