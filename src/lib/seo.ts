@@ -2,10 +2,10 @@ import { type Product } from "@/data/products";
 
 /**
  * Public site URL used for canonical links, sitemap and structured data.
- * Set VITE_SITE_URL in Vercel (e.g. https://www.guptarefractories.com).
+ * Set VITE_SITE_URL in Vercel (e.g. https://www.guptarefractories.co.in).
  */
 export const SITE_URL = (
-  (import.meta.env["VITE_SITE_URL"] as string | undefined) || "https://gupta-refractories.vercel.app"
+  (import.meta.env["VITE_SITE_URL"] as string | undefined) || "https://www.guptarefractories.co.in"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Gupta Refractories";
