@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/site/contact";
 import { ProductCard } from "@/components/site/product-row";
 import { getCategory, type Category, type Product, COLOR_SWATCHES } from "@/data/products";
 import { getSupabaseProducts, getSupabaseCategories } from "@/lib/supabase";
+import { canonicalLink, absoluteUrl, jsonLd, breadcrumbSchema, SITE_NAME } from "@/lib/seo";
 import { X, Filter, SlidersHorizontal, ArrowUpDown } from "lucide-react";
 
 export const Route = createFileRoute("/products/$category")({
@@ -27,7 +28,10 @@ export const Route = createFileRoute("/products/$category")({
     if (!coll) throw notFound();
     return { category: coll };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params, matches }) => {
+    // The product route (child) supplies its own canonical + schema.
+    const isLeaf = !matches.some((m) => (m.routeId as string) === "/products/$category/$product");
+    const path = `/products/${params.category}`;
     const name = loaderData?.category.name ?? "Products";
     const title = `${name} — Gupta Refractories, Jhansi`;
     const description =
@@ -40,8 +44,23 @@ export const Route = createFileRoute("/products/$category")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: absoluteUrl(path) },
+        { property: "og:site_name", content: SITE_NAME },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
+      links: isLeaf ? [canonicalLink(path)] : [],
+      scripts: isLeaf
+        ? [
+            jsonLd(
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name, path },
+              ]),
+            ),
+          ]
+        : [],
     };
   },
   component: CategoryLayout,

@@ -13,6 +13,7 @@ import { Contact, WhatsAppButton } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { CategoryDock } from "@/components/site/category-dock";
 import { collections } from "@/data/products";
+import { canonicalLink, jsonLd, localBusinessSchema, absoluteUrl } from "@/lib/seo";
 
 const title = "Gupta Refractories, Jhansi — Tiles, Sanitaryware & Refractories";
 const description =
@@ -25,7 +26,12 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: absoluteUrl("/") },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [canonicalLink("/")],
+    scripts: [jsonLd(localBusinessSchema)],
   }),
   component: Index,
 });

@@ -24,6 +24,9 @@ import { Trash2, Edit, Plus, LogOut, Lock, Image as ImageIcon, MessageSquare, Sh
 const ENABLE_FALLBACK_LOGIN = false;
 
 export const Route = createFileRoute("/admin")({
+  head: () => ({
+    meta: [{ title: "Admin — Gupta Refractories" }, { name: "robots", content: "noindex, nofollow" }],
+  }),
   component: AdminPage,
 });
 

@@ -1,3 +1,4 @@
+import { SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CartProvider } from "@/hooks/use-cart";
 import {
@@ -93,7 +94,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Gupta Refractories, Jhansi — two decades of trusted distribution in tiles, sanitaryware, refractories and building materials.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "geo.region", content: "IN-UP" },
+      { name: "geo.placename", content: "Jhansi" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

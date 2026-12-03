@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/site/contact";
 import { getProduct, type Product } from "@/data/products";
 import { useCart } from "@/hooks/use-cart";
 import { getSupabaseProducts } from "@/lib/supabase";
+import { canonicalLink, absoluteUrl, jsonLd, productSchema, breadcrumbSchema, SITE_NAME } from "@/lib/seo";
 import { Plus, Minus, Check, X } from "lucide-react";
 
 export const Route = createFileRoute("/products/$category/$product")({
@@ -23,14 +24,41 @@ export const Route = createFileRoute("/products/$category/$product")({
     }
     return { product };
   },
-  head: ({ loaderData }) => {
-    const title = `${loaderData?.product.name ?? "Product Detail"} — Gupta Refractories`;
-    const description = loaderData?.product.description ?? "Product detail page.";
+  head: ({ loaderData, params }) => {
+    const product = loaderData?.product;
+    const path = `/products/${params.category}/${params.product}`;
+    const title = `${product?.name ?? "Product Detail"} — Gupta Refractories, Jhansi`;
+    const description =
+      product?.description ??
+      "Building materials and industrial refractories from Gupta Refractories, Jhansi.";
+    const image = product?.image ? absoluteUrl(product.image) : undefined;
     return {
       meta: [
         { title },
         { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: absoluteUrl(path) },
+        { property: "og:site_name", content: SITE_NAME },
+        ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
+      links: [canonicalLink(path)],
+      scripts: product
+        ? [
+            jsonLd(productSchema(product, path)),
+            jsonLd(
+              breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: product.categoryName, path: `/products/${params.category}` },
+                { name: product.name, path },
+              ]),
+            ),
+          ]
+        : [],
     };
   },
   component: ProductDetailPage,
