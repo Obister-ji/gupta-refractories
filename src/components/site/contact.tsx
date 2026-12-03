@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { toast } from "sonner";
 import { Reveal } from "./reveal";
 
@@ -19,8 +18,6 @@ const fieldClass =
   "w-full border-b border-border bg-transparent py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent";
 
 export function Contact() {
-  const [sending, setSending] = useState(false);
-
   return (
     <section id="contact" className="relative z-20 bg-background py-24 sm:py-36">
       <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-2">
@@ -70,13 +67,21 @@ export function Contact() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              setSending(true);
               const form = e.currentTarget;
-              window.setTimeout(() => {
-                setSending(false);
-                form.reset();
-                toast.success("Enquiry noted. We'll be in touch shortly.");
-              }, 700);
+              const data = new FormData(form);
+              const field = (k: string) => String(data.get(k) ?? "").trim();
+              const lines = [
+                "Hello Gupta Refractories, I'd like to make an enquiry.",
+                "",
+                `Name: ${field("name")}`,
+                `Phone: ${field("phone")}`,
+                ...(field("interest") ? [`Product interest: ${field("interest")}`] : []),
+                ...(field("message") ? [`Message: ${field("message")}`] : []),
+              ];
+              const url = `https://wa.me/919415112872?text=${encodeURIComponent(lines.join("\n"))}`;
+              window.open(url, "_blank", "noopener,noreferrer");
+              form.reset();
+              toast.success("Opening WhatsApp — press Send to deliver your enquiry.");
             }}
             className="space-y-8"
           >
@@ -121,10 +126,9 @@ export function Contact() {
             </div>
             <button
               type="submit"
-              disabled={sending}
-              className="w-full bg-primary py-4 text-[10px] tracking-[0.32em] text-primary-foreground uppercase transition-colors hover:bg-accent hover:text-accent-foreground disabled:opacity-60"
+              className="w-full bg-primary py-4 text-[10px] tracking-[0.32em] text-primary-foreground uppercase transition-colors hover:bg-accent hover:text-accent-foreground"
             >
-              {sending ? "Sending" : "Send Enquiry"}
+              Send on WhatsApp
             </button>
           </form>
         </Reveal>
