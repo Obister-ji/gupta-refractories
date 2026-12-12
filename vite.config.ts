@@ -12,11 +12,6 @@ export default defineConfig({
     // Inline tslib so Vercel serverless functions don't fail resolving it from _libs/
     noExternals: ["tslib"],
   } as { preset?: string },
-  vite: {
-    server: {
-      allowedHosts: ["8c5fa57c1e3081919b7eafac2745b8f1--3000--preview.chatgpt.site"],
-    },
-  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
