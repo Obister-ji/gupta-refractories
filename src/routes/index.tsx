@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
-import { FeaturedFixtures } from "@/components/site/product-row";
+import { CategoryRow } from "@/components/site/product-row";
 import { ShopByCategory } from "@/components/site/shop-by-category";
 import { Testimonials } from "@/components/site/testimonials";
 import { Legacy } from "@/components/site/legacy";
@@ -9,10 +9,10 @@ import { Partners } from "@/components/site/partners";
 import { Milestone } from "@/components/site/milestone";
 import { Clients } from "@/components/site/clients";
 import { Gallery } from "@/components/site/gallery";
-import { Contact } from "@/components/site/contact";
+import { Contact, WhatsAppButton } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
-import { ShieldCheck, Truck, RotateCcw, Handshake } from "lucide-react";
-
+import { CategoryDock } from "@/components/site/category-dock";
+import { collections } from "@/data/products";
 import { canonicalLink, jsonLd, localBusinessSchema, absoluteUrl } from "@/lib/seo";
 
 const title = "Gupta Refractories, Jhansi — Tiles, Sanitaryware & Refractories";
@@ -37,17 +37,47 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const trendingCollection = collections.find((c) => c.slug === "trending");
+  const newCollection = collections.find((c) => c.slug === "new");
+
   return (
-    <main className="atelier-home">
+    <main className="min-h-screen">
       <Nav />
+      
+      {/* 1. Hero */}
       <Hero />
-      <div className="assurance-strip">
-        <span><ShieldCheck/>10-Year Ceramic &amp; Cartridge Warranty</span>
-        <span><Truck/>Free Insured Freight Shipping</span>
-        <span><RotateCcw/>30-Day Returns</span>
-        <span><Handshake/>Trade &amp; Contractor Program</span>
+
+      {/* Sticky Category Dock directly below Hero */}
+      <CategoryDock />
+      
+      {/* Products Intro Header bridging CategoryDock & Collections */}
+      <div className="bg-ink pt-14 pb-4 text-center">
+        <p className="text-[10px] tracking-[0.42em] uppercase text-accent font-medium">
+          What We Distribute
+        </p>
+        <h2 className="mt-3 font-serif text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.06] font-light text-cream">
+          Curated Building Materials.
+          <span className="block italic text-accent">
+            One standard of supply.
+          </span>
+        </h2>
       </div>
-      <FeaturedFixtures />
+
+      {/* 2. Trending Choices */}
+      {trendingCollection && (
+        <div className="bg-ink">
+          <CategoryRow category={trendingCollection} />
+        </div>
+      )}
+      
+      {/* 3. New Arrivals */}
+      {newCollection && (
+        <div className="bg-ink">
+          <CategoryRow category={newCollection} />
+        </div>
+      )}
+      
+      {/* 4. Shop by Category (Warm Stone/Cream Pavilion) */}
       <ShopByCategory />
 
       {/* 5. National Milestones (Dark Stage) */}
@@ -67,14 +97,14 @@ function Index() {
 
       {/* 10. Heritage & About Us (Warm Sandstone) */}
       <Legacy />
-
+      
       {/* 11. Contact (Dark Ink) */}
       <Contact />
-
+      
       {/* 12. Footer */}
       <Footer />
-
-
+      
+      <WhatsAppButton />
     </main>
   );
 }

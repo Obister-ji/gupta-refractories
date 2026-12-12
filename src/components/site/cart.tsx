@@ -3,7 +3,6 @@ import { useCart } from "@/hooks/use-cart";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { saveQuoteRequest } from "@/lib/db";
 import { Trash2, Plus, Minus } from "lucide-react";
-import { productPhoto } from "./product-row";
 import { toast } from "sonner";
 
 export function CartDrawer() {
@@ -62,7 +61,7 @@ export function CartDrawer() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetContent side="right" className="quote-sheet w-full sm:max-w-md bg-ink text-cream border-cream/10 overflow-y-auto no-scrollbar">
+      <SheetContent side="right" className="w-full sm:max-w-md bg-ink text-cream border-cream/10 overflow-y-auto no-scrollbar">
         <SheetHeader className="border-b border-cream/10 pb-4">
           <SheetTitle className="text-xl font-serif text-cream">Request a Quote</SheetTitle>
         </SheetHeader>
@@ -84,7 +83,7 @@ export function CartDrawer() {
               {items.map((item) => (
                 <div key={item.product.slug} className="flex gap-4 border-b border-cream/5 pb-4 items-center justify-between">
                   <img
-                    src={productPhoto(item.product)}
+                    src={item.product.image}
                     alt={item.product.name}
                     className="w-16 h-16 object-cover bg-muted rounded"
                   />

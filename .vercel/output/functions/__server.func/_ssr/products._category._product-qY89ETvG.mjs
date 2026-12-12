@@ -1,11 +1,12 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as Nav, t as Footer } from "./footer-pWWwxiao.mjs";
-import { A as useCart, n as Route, o as displayPrice, s as productPhoto } from "./router-BIL9x3Y3.mjs";
-import { d as Plus, f as Minus, t as X, x as Check } from "../_libs/lucide-react.mjs";
+import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
+import { i as WhatsAppButton } from "./contact-CEKlWNoF.mjs";
+import { S as useCart, n as Route } from "./router-DRSTS_w4.mjs";
+import { _ as Check, l as Plus, t as X, u as Minus } from "../_libs/lucide-react.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/products._category._product-DgLuv184.js
+// node_modules/.nitro/vite/services/ssr/assets/products._category._product-qY89ETvG.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ProductDetailPage() {
@@ -14,11 +15,11 @@ function ProductDetailPage() {
 	const [quantity, setQuantity] = (0, import_react.useState)(1);
 	const isUnavailable = product.badge === "out_of_stock" || product.badge === "coming_soon";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-		className: "catalog-page min-h-screen",
+		className: "bg-ink min-h-screen text-cream",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Nav, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto max-w-6xl px-6 pt-12 pb-24",
+				className: "mx-auto max-w-6xl px-6 pt-36 pb-24 sm:pt-44",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 					to: "/products/$category",
 					params: { category: product.categorySlug },
@@ -29,7 +30,7 @@ function ProductDetailPage() {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative aspect-square overflow-hidden bg-muted/10 rounded-lg border border-cream/10",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: productPhoto(product),
+							src: product.image,
 							alt: product.name,
 							className: `w-full h-full object-cover transition-opacity duration-300 ${isUnavailable ? "opacity-40" : "opacity-100"}`
 						}), product.badge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -49,13 +50,9 @@ function ProductDetailPage() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-6 flex items-center gap-6",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-xl font-light text-accent tracking-wide uppercase",
-									children: [
-										displayPrice(product),
-										" ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: product.unit })
-									]
+									children: "Price on Request"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "flex items-center gap-2",
 									children: isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -72,10 +69,12 @@ function ProductDetailPage() {
 								className: "text-sm leading-relaxed text-cream/70",
 								children: product.description
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
-								open: true,
-								className: "spec-panel",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Technical specifications" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-8 space-y-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-xs tracking-[0.22em] text-cream/55 uppercase font-medium",
+									children: "Specifications"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "grid grid-cols-2 gap-y-3 gap-x-6 text-sm border-t border-cream/5 pt-3",
 									children: [
 										product.size && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -110,24 +109,6 @@ function ProductDetailPage() {
 										})
 									]
 								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
-								className: "spec-panel",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Dimensions & CAD drawings" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-									product.size && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [product.size, ". "] }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										href: "/#contact",
-										children: "Request the dimensioned drawing"
-									}),
-									" for this model."
-								] })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
-								className: "spec-panel",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Installation guides" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									href: "/#contact",
-									children: "Contact the showroom"
-								}), " for the manufacturer’s installation guide."] })]
 							})
 						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "mt-12 flex flex-wrap gap-4 items-center",
@@ -135,7 +116,6 @@ function ProductDetailPage() {
 								className: "flex items-center border border-cream/20 rounded h-12",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										"aria-label": "Decrease quantity",
 										onClick: () => setQuantity(Math.max(1, quantity - 1)),
 										className: "px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
@@ -145,7 +125,6 @@ function ProductDetailPage() {
 										children: quantity
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										"aria-label": "Increase quantity",
 										onClick: () => setQuantity(quantity + 1),
 										className: "px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
@@ -161,7 +140,8 @@ function ProductDetailPage() {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WhatsAppButton, {})
 		]
 	});
 }

@@ -1,165 +1,140 @@
-import { useState, useEffect } from "react";
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Plus, ArrowUpRight } from "lucide-react";
-import { type Category, type Product, categories, COLOR_SWATCHES } from "@/data/products";
+import type { Category, Product, ProductBadge } from "@/data/products";
 import { useCart } from "@/hooks/use-cart";
-import { getProducts } from "@/lib/db";
-import sanitary from "@/assets/prod-sanitary.jpg";
-import toilet from "@/assets/fixture-0.jpg";
-import basin from "@/assets/fixture-1.jpg";
-import faucet from "@/assets/fixture-2.jpg";
-import shower from "@/assets/fixture-4.jpg";
-import spray from "@/assets/fixture-5.jpg";
+import { ShoppingCart } from "lucide-react";
 
-const fixturePhotos: Record<string, string> = {
-  "wall-hung-water-closet": toilet,
-  "counter-top-basins": basin,
-  "single-lever-basin-mixer": faucet,
-  "overhead-shower-sets": shower,
-  "health-faucets-angle-valves": spray,
+const BADGES: Record<ProductBadge, { label: string; icon?: string; className: string }> = {
+  new: {
+    label: "New Arrival",
+    className: "bg-[var(--gold)] text-ink",
+  },
+  trending: {
+    label: "Trending",
+    icon: "↗",
+    className: "bg-ink/85 text-[var(--gold-soft)] ring-1 ring-inset ring-[var(--gold)]/50 backdrop-blur",
+  },
+  out_of_stock: {
+    label: "Out of Stock",
+    className: "bg-ink/85 text-cream/70 ring-1 ring-inset ring-cream/25 backdrop-blur",
+  },
+  coming_soon: {
+    label: "Coming Soon",
+    className: "bg-cream/90 text-ink ring-1 ring-inset ring-ink/10 backdrop-blur",
+  },
 };
-export function productPhoto(item: Product) {
-  return item.image === sanitary && item.slug !== "concealed-cistern-systems"
-    ? fixturePhotos[item.slug] || item.image
-    : item.image;
-}
-export function displayPrice(item: Product) {
-  return item.price == null ? "Price on request" : "₹" + item.price.toLocaleString("en-IN");
-}
-const samples = [
-  ["Matte Black", "#343433"],
-  ["Brushed Gold", "#b49a68"],
-  ["Chrome", "#c7cbcb"],
-  ["Brushed Nickel", "#9e9d93"],
-] as const;
+
 export function ProductCard({ item }: { item: Product }) {
-  const [preview, setPreview] = useState("");
-  const { addToCart } = useCart();
+  const badge = item.badge ? BADGES[item.badge] : null;
   const unavailable = item.badge === "out_of_stock" || item.badge === "coming_soon";
-  const fitting = item.categorySlug === "sanitaryware" && /chrome|metal/i.test(item.finish || "");
+  const { addToCart } = useCart();
+
   return (
-    <article className="atelier-card">
-      <div className="card-image">
-        <Link
-          to="/products/$category/$product"
-          params={{ category: item.categorySlug, product: item.slug }}
-        >
-          <img src={productPhoto(item)} alt={item.name} loading="lazy" />
-        </Link>
-        {preview && (
-          <div
-            className="finish-preview"
-            style={{ backgroundColor: samples.find(([s]) => s === preview)?.[1] }}
-          >
-            <span>{preview} sample</span>
-          </div>
-        )}
-        {item.badge && <small>{item.badge.replaceAll("_", " ")}</small>}
-        <button
-          className="quick-add"
-          disabled={unavailable}
-          aria-label={"Quick add " + item.name}
-          onClick={() => addToCart(item)}
-        >
-          <Plus size={14} />
-          Quick Add
-        </button>
-      </div>
-      <div className="card-meta">
-        <span className="eyebrow">{item.brand}</span>
-        <span>{displayPrice(item)}</span>
-      </div>
-      <Link
-        className="card-name"
-        to="/products/$category/$product"
+    <article className="group w-[240px] shrink-0 snap-start sm:w-[300px] flex flex-col justify-between h-full bg-ink/20 p-3 rounded-lg border border-cream/5 hover:border-cream/15 transition-all">
+      <Link 
+        to="/products/$category/$product" 
         params={{ category: item.categorySlug, product: item.slug }}
+        className="block flex-1 cursor-pointer"
       >
-        {item.name}
+        <div className="relative aspect-[4/3] overflow-hidden bg-ink/40 rounded">
+          <img
+            src={item.image}
+            alt={item.name}
+            loading="lazy"
+            width={560}
+            height={420}
+            className={`size-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03] ${
+              unavailable ? "opacity-45 grayscale" : ""
+            }`}
+          />
+          {badge ? (
+            <span
+              className={`absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase shadow-md shadow-black/30 ${badge.className}`}
+            >
+              {badge.icon ? <span aria-hidden>{badge.icon}</span> : null}
+              {badge.label}
+            </span>
+          ) : null}
+        </div>
+        <p className="mt-4 text-[10px] tracking-[0.28em] uppercase" style={{ color: "var(--gold-soft)" }}>
+          {item.brand}
+        </p>
+        <h4 className="mt-2 font-serif text-lg leading-snug font-light text-cream group-hover:text-accent transition-colors line-clamp-2">{item.name}</h4>
       </Link>
-      <div className="finish-line">
-        {fitting
-          ? samples.map(([name, color]) => (
-              <button
-                key={name}
-                title={"Preview " + name + " sample"}
-                aria-label={"Preview " + name + " sample"}
-                aria-pressed={preview === name}
-                onClick={() => setPreview(preview === name ? "" : name)}
-              >
-                <i style={{ background: color }} />
-              </button>
-            ))
-          : item.color && <i style={{ background: COLOR_SWATCHES[item.color] || "#bcbab4" }} />}
-        <span>{item.finish || item.color}</span>
+      <div className="mt-4 flex items-center justify-between gap-3 pt-3 border-t border-cream/5">
+        <span className="text-[11px] tracking-wider uppercase text-cream/60 font-light">
+          Quote on Request
+        </span>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            addToCart(item);
+          }}
+          disabled={unavailable}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-accent disabled:bg-cream/10 disabled:text-cream/35 text-ink hover:bg-accent/90 disabled:cursor-not-allowed cursor-pointer transition-colors text-[9px] font-bold tracking-widest uppercase rounded"
+          title="Add to quotation list"
+        >
+          <ShoppingCart className="w-3.5 h-3.5" />
+          Add to Quote
+        </button>
       </div>
     </article>
   );
 }
+
 export function CategoryRow({ category }: { category: Category }) {
+  const scroller = useRef<HTMLDivElement | null>(null);
+
+  const nudge = (dir: -1 | 1) => {
+    scroller.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
+  };
+
   return (
-    <section className="catalog-section">
-      <h2>{category.name}</h2>
-      <div className="atelier-grid">
-        {category.items.map((item) => (
-          <ProductCard key={item.slug} item={item} />
-        ))}
-      </div>
-    </section>
-  );
-}
-const groups = ["All fixtures", "Faucets", "Basins", "Toilets", "Showers"];
-const patterns = [/./, /mixer|faucet/i, /basins|sink/i, /closet|cistern|toilet/i, /shower/i];
-export function FeaturedFixtures() {
-  const [group, setGroup] = useState(0);
-  const [items, setItems] = useState(
-    categories.find((c) => c.slug === "sanitaryware")?.items || [],
-  );
-  useEffect(() => {
-    void getProducts().then((data) =>
-      setItems(data.filter((p) => p.categorySlug === "sanitaryware")),
-    );
-  }, []);
-  const order = [
-    "single-lever-basin-mixer",
-    "counter-top-basins",
-    "overhead-shower-sets",
-    "wall-hung-water-closet",
-  ];
-  const visible = [...items]
-    .sort(
-      (a, b) =>
-        (order.includes(a.slug) ? order.indexOf(a.slug) : 99) -
-        (order.includes(b.slug) ? order.indexOf(b.slug) : 99),
-    )
-    .filter((item) => (patterns[group] ?? /./).test(item.name))
-    .slice(0, 4);
-  return (
-    <section id="products" className="catalog-section">
-      <div className="catalog-heading">
+    <section className="group/row relative border-t border-cream/10 py-14">
+      <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-6">
         <div>
-          <p className="eyebrow">
-            <i />
-            The fixture edit
-          </p>
-          <h2>Selected fixtures</h2>
+          <h3 className="font-serif text-[clamp(1.5rem,3vw,2.25rem)] leading-tight font-light text-cream">
+            {category.name}
+          </h3>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/60">{category.blurb}</p>
         </div>
-        <a href="/products/sanitaryware">
-          View all fixtures <ArrowUpRight size={15} />
-        </a>
+        <Link
+          to="/products/$category"
+          params={{ category: category.slug }}
+          className="shrink-0 border-b border-cream/25 pb-0.5 text-[10px] tracking-[0.28em] text-cream/80 uppercase transition-colors hover:border-accent hover:text-accent"
+        >
+          View All
+        </Link>
       </div>
-      <div className="catalog-tabs">
-        {groups.map((name, i) => (
-          <button key={name} aria-pressed={i === group} onClick={() => setGroup(i)}>
-            {name}
-          </button>
-        ))}
+
+      <div className="relative mx-auto mt-8 max-w-6xl px-6">
+        <div
+          ref={scroller}
+          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2"
+        >
+          {category.items.map((item) => (
+            <ProductCard key={item.name} item={item} />
+          ))}
+          <span className="w-2 shrink-0" aria-hidden />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => nudge(-1)}
+          aria-label={`Scroll ${category.name} left`}
+          className="absolute top-[22%] left-2 hidden size-10 place-items-center rounded-full bg-black/55 text-cream opacity-0 backdrop-blur transition-opacity duration-200 group-hover/row:opacity-100 hover:bg-black/75 md:grid"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          onClick={() => nudge(1)}
+          aria-label={`Scroll ${category.name} right`}
+          className="absolute top-[22%] right-2 hidden size-10 place-items-center rounded-full bg-black/55 text-cream opacity-0 backdrop-blur transition-opacity duration-200 group-hover/row:opacity-100 hover:bg-black/75 md:grid"
+        >
+          →
+        </button>
       </div>
-      <div className="atelier-grid">
-        {visible.map((item) => (
-          <ProductCard key={item.slug} item={item} />
-        ))}
-      </div>
-      {!visible.length && <p>No fixtures in this selection.</p>}
     </section>
   );
 }

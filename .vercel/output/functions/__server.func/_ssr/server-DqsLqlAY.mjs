@@ -1,6 +1,6 @@
 import "../_runtime.mjs";
 import { a as mergeHeaders, c as serialize, d as toCrossJSONAsync, f as toCrossJSONStream, h as createSerializationAdapter, i as defaultSerovalDeserializerPlugins, l as splitSetCookieString, n as getNormalizedURL, o as parse, r as createRawStreamRPCPlugin, s as parseSetCookie, t as attachRouterServerSsrUtils, u as makeSerovalPlugin } from "../_libs/@tanstack/router-core+[...].mjs";
-import { At as waitForReason, Bt as rootRouteId, Dt as getStylesheetHref, Et as getScriptPreloadAttrs, Ft as isDangerousProtocol, It as isPromise, Mt as invariant, Ot as resolveManifestAssetLink, Rt as isRedirect, Vt as isNotFound, a as isSsrResponse, f as RouterProvider, i as disposeSsrResponse, jt as _getRenderedMatches, kt as resolveManifestCssLink, n as bindSsrResponseToRequest, o as normalizeSsrResponse, r as defineHandlerCallback, s as stripSsrResponseBody, t as renderRouterToStream, zt as parseRedirect } from "../_libs/@tanstack/react-router+[...].mjs";
+import { At as resolveManifestCssLink, Bt as parseRedirect, Dt as getScriptPreloadAttrs, Ht as isNotFound, It as isDangerousProtocol, Lt as isPromise, Mt as _getRenderedMatches, Nt as invariant, Ot as getStylesheetHref, Vt as rootRouteId, a as isSsrResponse, f as RouterProvider, i as disposeSsrResponse, jt as waitForReason, kt as resolveManifestAssetLink, n as bindSsrResponseToRequest, o as normalizeSsrResponse, r as defineHandlerCallback, s as stripSsrResponseBody, t as renderRouterToStream, zt as isRedirect } from "../_libs/@tanstack/react-router+[...].mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { t as fromJSON } from "../_libs/seroval.mjs";
 import { n as createServerHistory } from "../_libs/tanstack__history.mjs";
@@ -571,7 +571,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-DG_8llBi.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-penHy8YS.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -593,75 +593,75 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"0c6225067bd51c3e21b44e1c05f22636ba8c17fd8b38a261d04c1c4ddfa708f2": {
 		functionName: "submitQuoteServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"295659c144667ef28efb1fb1e34892feed1928cde1301f77e95cfbaa258423e6": {
 		functionName: "saveGalleryServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"2ce88e0e02dcc291d2ee595981e24eefb2a6864d27ec7aa541dffb170ea68bd6": {
 		functionName: "fetchProductsServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"2d7bd190a0da5d8bb4a927ec0038f86318c96183028d0f0bea3a72d32563cfbf": {
 		functionName: "saveProductServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"444b789d4ee5e3eb55eab7db8a9786bae95dfa6ef7f3ec270a24625522f3ba74": {
 		functionName: "fetchGalleryServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"455605b7203116353f5e024c8191d62dcced60476f81a778f00fe5e12bf690b5": {
 		functionName: "saveCategoryServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"45837a9b0bbf684060ef3424a1b52027a54d18242980a39ac1d8fc540a82b55e": {
 		functionName: "fetchCategoriesServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"46ec334e087b885f094c60633163fdc23aac1fd46da657b8589ced8f567b613e": {
 		functionName: "deleteTestimonialServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"5a6c3a59562d8bfa5ca42578e8bf9e2b1be8601020e3180e44813eb1d2d22d19": {
 		functionName: "deleteProductServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"791caeb2243a088b1a39d9701c429875ad2a169b4e539b8b6cc3bf0005341258": {
 		functionName: "fetchTestimonialsServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"7fc6461e0c05639dabf433c92c007294149306f2ad8e028520df87656ac009ed": {
 		functionName: "getAdminSessionServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"8087385297111c22922400eed6eacd5c94294298a644b944c93ab140868c2a44": {
 		functionName: "saveTestimonialServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"83a444206893bd2df97b246e7226c81a95bf52c42cf39f60ffd97205b839adc8": {
 		functionName: "savePartnerServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"852ad86ee7071574f30dfbf94299837c45d85a4caf0f7bd4e31110bac2dddc67": {
 		functionName: "deletePartnerServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"872bc8348b5e5987e10aa1bfea0272f8d75852161ccd2bc02d45857e38d4a72a": {
 		functionName: "logoutAdminServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"9b02a8d6fa23d831c228bd7b253b9f9380a370b8594df60192c2eb02a336f6ad": {
 		functionName: "fetchPartnersServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"bb91d0bfe1d5d827855f12cedbeb27b46eeb1182cbaf0eb1f7af2b82279ca241": {
 		functionName: "deleteGalleryServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	},
 	"d76830f0bcc9bd5c196f84cf89629a032c3912d54d7cf86b56b5020b9b1c5d7b": {
 		functionName: "loginAdminServerFn_createServerFn_handler",
-		importer: () => import("./db-2g1NK0Mj.mjs")
+		importer: () => import("./db-CwYakSxm.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -2147,8 +2147,8 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-BIL9x3Y3.mjs").then((n) => n.t),
-		import("./start-GS5bAtAG.mjs"),
+		import("./router-DRSTS_w4.mjs").then((n) => n.t),
+		import("./start-NArxo-gU.mjs"),
 		import("./empty-plugin-adapters-CeyhLWeJ.mjs")
 	]);
 	return {

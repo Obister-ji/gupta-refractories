@@ -1,149 +1,222 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { n as Nav, t as Footer } from "./footer-pWWwxiao.mjs";
+import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { C as ArrowRight, c as ShieldCheck, r as Truck, u as RotateCcw, v as Handshake, w as ArrowLeft } from "../_libs/lucide-react.mjs";
-import { B as prod_tiles_default, _ as getTestimonials, h as getPartners, i as FeaturedFixtures, m as getGallery, p as getCategories, z as prod_stone_default } from "./router-BIL9x3Y3.mjs";
+import { x as ClientOnly, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { E as collections, T as categories, d as getPartners, l as getCategories, p as getTestimonials, u as getGallery, x as hero_showroom_default } from "./router-DRSTS_w4.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as toast } from "../_libs/sonner.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-D1HMvVlt.js
+import { t as CategoryRow } from "./product-row-BVgc7uNV.mjs";
+import { i as WhatsAppButton, n as CountUp, r as Reveal, t as Contact } from "./contact-CEKlWNoF.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/routes-BLyR6U1D.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var stories = [
+var MOBILE_BREAKPOINT = 768;
+function useIsMobile() {
+	const [isMobile, setIsMobile] = import_react.useState(void 0);
+	import_react.useEffect(() => {
+		const mql = window.matchMedia(`(max-width: 767px)`);
+		const onChange = () => {
+			setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+		};
+		mql.addEventListener("change", onChange);
+		setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+		return () => mql.removeEventListener("change", onChange);
+	}, []);
+	return !!isMobile;
+}
+var MARKERS = [
 	{
-		title: "Form meets",
-		end: "function.",
-		image: "/assets/bathroom-editorial-BYrxYSAK.jpg",
-		alt: "A sunlit travertine vanity with a vessel basin and brass fittings",
-		label: "The Bath Collection",
-		text: "Considered fixtures and sculptural ceramics for the spaces you live in.",
-		href: "#products"
+		x: "58%",
+		y: "26%",
+		label: "839 / 603",
+		delay: "1.2s"
 	},
 	{
-		title: "Natural",
-		end: "character.",
-		image: prod_stone_default,
-		alt: "Natural stone surfaces",
-		label: "The Stone Collection",
-		text: "Explore Kota stone and granite for floors, counters and architectural details.",
-		href: "/products/stone"
+		x: "78%",
+		y: "44%",
+		label: "412 / 218",
+		delay: "2.4s"
 	},
 	{
-		title: "Surface",
-		end: "studies.",
-		image: prod_tiles_default,
-		alt: "Architectural tile surfaces",
-		label: "The Tile Collection",
-		text: "Porcelain and vitrified surfaces for a seamless finish from wall to floor.",
-		href: "/products/tiles"
+		x: "64%",
+		y: "68%",
+		label: "907 / 155",
+		delay: "3.1s"
+	},
+	{
+		x: "88%",
+		y: "72%",
+		label: "336 / 741",
+		delay: "4.0s"
 	}
 ];
+var MEASURES = [{
+	x: "54%",
+	y: "38%",
+	w: "12%",
+	h: "16%",
+	delay: "2.0s"
+}, {
+	x: "72%",
+	y: "56%",
+	w: "16%",
+	h: "12%",
+	delay: "3.4s"
+}];
+function Reticle({ label }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		className: "flex items-center gap-2",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			className: "relative block size-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute top-1/2 left-0 h-px w-full bg-gold/70" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute top-0 left-1/2 h-full w-px bg-gold/70" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" })
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "font-mono text-[9px] tracking-[0.24em] text-gold/70",
+			children: label
+		})]
+	});
+}
 function Hero() {
-	const [index, setIndex] = (0, import_react.useState)(0);
-	const story = stories[index] ?? stories[0];
+	const isMobile = useIsMobile();
+	const [variant, setVariant] = (0, import_react.useState)("bathroom");
+	const [reduced, setReduced] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+		setReduced(mq.matches);
+		const onChange = () => setReduced(mq.matches);
+		mq.addEventListener("change", onChange);
+		return () => mq.removeEventListener("change", onChange);
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (reduced || isMobile) return;
+		const interval = setInterval(() => {
+			setVariant((prev) => prev === "bathroom" ? "kitchen" : "bathroom");
+		}, 8e3);
+		return () => clearInterval(interval);
+	}, [
+		reduced,
+		isMobile,
+		variant
+	]);
+	const use3d = !isMobile && !reduced;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		id: "top",
-		className: "atelier-hero",
-		"aria-label": "Featured collections",
+		className: "relative min-h-[100svh] overflow-hidden bg-ink",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-				src: story.image,
-				alt: story.alt,
-				fetchPriority: "high"
-			}, story.image),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "hero-copy",
-				"aria-live": "polite",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "eyebrow",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}), story.label]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", { children: [
-						story.title,
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: story.end })
-					] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: story.text }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-						className: "atelier-cta",
-						href: story.href,
-						children: ["Explore Collection ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 17 })]
-					})
-				]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute inset-0",
+				children: use3d ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ClientOnly, { fallback: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+					src: hero_showroom_default,
+					alt: "",
+					"aria-hidden": true,
+					className: "size-full object-cover opacity-40"
+				}) }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+					src: hero_showroom_default,
+					alt: "Gupta Refractories showroom with tiles, sanitaryware and CP fittings",
+					width: 1920,
+					height: 1200,
+					className: "size-full object-cover"
+				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "hero-controls",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["0", index + 1] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "03" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						"aria-label": "Previous collection",
-						onClick: () => setIndex((index + 2) % 3),
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { size: 15 })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						"aria-label": "Next collection",
-						onClick: () => setIndex((index + 1) % 3),
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 15 })
-					})
-				]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "pointer-events-none absolute inset-0 overflow-hidden",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hero-sweep" })
+			}),
+			use3d && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "pointer-events-none absolute inset-0 hidden md:block",
+				children: [MEASURES.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "hero-measure absolute rounded-sm border border-gold/45",
+					style: {
+						left: m.x,
+						top: m.y,
+						width: m.w,
+						height: m.h,
+						animationDelay: m.delay
+					}
+				}, m.x + m.y)), MARKERS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "hero-marker absolute",
+					style: {
+						left: m.x,
+						top: m.y,
+						animationDelay: m.delay
+					},
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Reticle, { label: m.label })
+				}, m.label))]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/85 md:bg-gradient-to-r md:from-black/85 md:via-black/55 md:to-black/25" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-6 py-28",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-xl text-center md:text-left",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "animate-fade-in text-[10px] tracking-[0.42em] uppercase",
+							style: { color: "var(--gold-soft)" },
+							children: "Quality · Supply · Trust"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+							className: "animate-fade-in mt-7 font-serif text-[clamp(2.6rem,6.4vw,5.2rem)] leading-[1.02] font-light tracking-tight text-cream",
+							style: {
+								animationDelay: "60ms",
+								animationFillMode: "backwards"
+							},
+							children: ["Every Space,", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "block italic",
+								style: { color: "var(--gold-soft)" },
+								children: "Perfectly Built."
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "animate-fade-in mt-7 max-w-lg text-sm leading-relaxed text-cream/70 sm:text-base",
+							style: {
+								animationDelay: "120ms",
+								animationFillMode: "backwards"
+							},
+							children: "From tiles to fittings — Gupta Refractories supplies everything your bathroom, kitchen, and build need, under one roof."
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "animate-fade-in mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start",
+							style: {
+								animationDelay: "180ms",
+								animationFillMode: "backwards"
+							},
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: "/#products",
+								className: "inline-flex items-center justify-center rounded-full bg-accent px-7 py-3 text-xs tracking-[0.2em] uppercase text-accent-foreground transition-transform duration-200 hover:scale-[1.03]",
+								children: "Explore Products"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: "/#contact",
+								className: "inline-flex items-center justify-center rounded-full border border-cream/30 px-7 py-3 text-xs tracking-[0.2em] uppercase text-cream/85 transition-colors duration-200 hover:border-accent hover:text-accent",
+								children: "Request a Quote"
+							})]
+						}),
+						use3d && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-10 flex items-center justify-center gap-2 md:justify-start",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[9px] tracking-[0.28em] text-cream/40 uppercase",
+								children: "Scene"
+							}), ["bathroom", "kitchen"].map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setVariant(v),
+								"aria-pressed": variant === v,
+								className: `rounded-full border px-4 py-1.5 text-[10px] tracking-[0.22em] uppercase transition-colors duration-200 ${variant === v ? "border-accent/80 bg-accent/15 text-accent font-medium shadow-[0_0_12px_rgba(201,160,92,0.2)]" : "border-cream/20 text-cream/50 hover:text-cream/80 hover:border-cream/40"}`,
+								children: v
+							}, v))]
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+				href: "/#products",
+				className: "absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[10px] tracking-[0.32em] text-cream/55 uppercase transition-colors hover:text-gold",
+				children: ["Scroll", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-auto mt-3 block h-10 w-px bg-cream/35" })]
 			})
 		]
 	});
 }
-function useInView(threshold = .2) {
-	const ref = (0, import_react.useRef)(null);
-	const [visible, setVisible] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const node = ref.current;
-		if (!node) return;
-		const obs = new IntersectionObserver((entries) => {
-			for (const entry of entries) if (entry.isIntersecting) {
-				setVisible(true);
-				obs.disconnect();
-			}
-		}, { threshold });
-		obs.observe(node);
-		return () => obs.disconnect();
-	}, [threshold]);
-	return {
-		ref,
-		visible
-	};
-}
-function Reveal({ children, delay = 0, className = "" }) {
-	const { ref, visible } = useInView(.15);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		ref,
-		"data-visible": visible,
-		style: { transitionDelay: `${delay}ms` },
-		className: `reveal ${className}`,
-		children
-	});
-}
-function CountUp({ to, suffix = "" }) {
-	const { ref, visible } = useInView(.4);
-	const [value, setValue] = (0, import_react.useState)(0);
-	(0, import_react.useEffect)(() => {
-		if (!visible) return;
-		let frame = 0;
-		const total = 60;
-		const tick = () => {
-			frame += 1;
-			const eased = 1 - Math.pow(1 - frame / total, 3);
-			setValue(Math.round(to * eased));
-			if (frame < total) requestAnimationFrame(tick);
-		};
-		requestAnimationFrame(tick);
-	}, [visible, to]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-		ref,
-		children: [value, suffix]
-	});
-}
-var ICONS = {
+var ICONS$1 = {
 	tiles: "▦",
 	sanitaryware: "❍",
 	refractories: "◈",
@@ -202,7 +275,7 @@ function ShopByCategory() {
 						className: "group block relative p-6 h-48 bg-white hover:bg-white border border-[#e5dfd5] hover:border-[#c9a05c] rounded-xl transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-3xl text-[#a07a3e] mb-4 block group-hover:scale-110 transition-transform origin-left",
-							children: ICONS[c.slug] ?? "◦"
+							children: ICONS$1[c.slug] ?? "◦"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "font-serif text-lg font-normal text-[#1c1917] group-hover:text-[#a07a3e] transition-colors leading-snug",
 							children: c.name
@@ -575,172 +648,83 @@ function Gallery() {
 		})]
 	});
 }
-var categories = [
-	"Tiles",
-	"Sanitaryware & CP Fittings",
-	"Refractories",
-	"Water Tanks",
-	"Hilux / Hicem Boards",
-	"AC Sheets",
-	"Kota Stone & Granite",
-	"SWG / CI Pipes",
-	"Paints",
-	"Cement & Putty"
-];
-var fieldClass = "w-full border-b border-border bg-transparent py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent";
-function Contact() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-		id: "contact",
-		className: "relative z-20 bg-background py-24 sm:py-36",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-2",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Reveal, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-[10px] tracking-[0.42em] text-muted-foreground uppercase",
-					children: "Enquiry"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-					className: "mt-8 font-serif text-[clamp(1.9rem,4vw,3rem)] leading-[1.1] font-light",
-					children: ["Tell us what the site needs.", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "block italic text-accent",
-						children: "We'll quote it honestly."
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
-					className: "mt-12 space-y-8 text-sm",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
-						className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-						children: "Showroom"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dd", {
-						className: "mt-2 leading-relaxed",
-						children: [
-							"Unnao Balaji Road, Jhansi,",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-							"Uttar Pradesh — 284002"
-						]
-					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
-						className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-						children: "Telephone"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
-						className: "mt-2",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							href: "tel:+919415112872",
-							className: "hover:text-accent",
-							children: "+91 94151 12872"
-						})
-					})] })]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "mt-12 overflow-hidden border border-border",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
-						title: "Gupta Refractories location, Jhansi",
-						src: "https://www.google.com/maps?q=Unnao%20Balaji%20Road%2C%20Jhansi%2C%20Uttar%20Pradesh%20284002&output=embed",
-						loading: "lazy",
-						className: "h-64 w-full grayscale"
-					})
-				})
-			] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Reveal, {
-				delay: 140,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-					onSubmit: (e) => {
-						e.preventDefault();
-						const form = e.currentTarget;
-						const data = new FormData(form);
-						const field = (k) => String(data.get(k) ?? "").trim();
-						const lines = [
-							"Hello Gupta Refractories, I'd like to make an enquiry.",
-							"",
-							`Name: ${field("name")}`,
-							`Phone: ${field("phone")}`,
-							...field("interest") ? [`Product interest: ${field("interest")}`] : [],
-							...field("message") ? [`Message: ${field("message")}`] : []
-						];
-						const url = `https://wa.me/919415112872?text=${encodeURIComponent(lines.join("\n"))}`;
-						window.open(url, "_blank", "noopener,noreferrer");
-						form.reset();
-						toast.success("Opening WhatsApp — press Send to deliver your enquiry.");
-					},
-					className: "space-y-8",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "name",
-							className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-							children: "Name"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							id: "name",
-							name: "name",
-							required: true,
-							className: fieldClass,
-							placeholder: "Your full name"
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "phone",
-							className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-							children: "Phone"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							id: "phone",
-							name: "phone",
-							required: true,
-							type: "tel",
-							className: fieldClass,
-							placeholder: "+91"
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "interest",
-							className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-							children: "Product Interest"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-							id: "interest",
-							name: "interest",
-							className: fieldClass,
-							defaultValue: "",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: "",
-								disabled: true,
-								children: "Select a category"
-							}), categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: c,
-								children: c
-							}, c))]
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "message",
-							className: "text-[10px] tracking-[0.28em] text-muted-foreground uppercase",
-							children: "Message"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-							id: "message",
-							name: "message",
-							rows: 4,
-							className: fieldClass,
-							placeholder: "Quantities, timelines, site location"
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "submit",
-							className: "w-full bg-primary py-4 text-[10px] tracking-[0.32em] text-primary-foreground uppercase transition-colors hover:bg-accent hover:text-accent-foreground",
-							children: "Send on WhatsApp"
-						})
-					]
-				})
-			})]
+var ICONS = {
+	tiles: "▦",
+	sanitaryware: "❍",
+	refractories: "◈",
+	"water-tanks": "◉",
+	boards: "▤",
+	"ac-sheets": "◤",
+	stone: "◧",
+	pipes: "≡",
+	paints: "◐",
+	cement: "▣"
+};
+function CategoryDock() {
+	const [categoriesList, setCategoriesList] = (0, import_react.useState)(categories);
+	(0, import_react.useEffect)(() => {
+		let active = true;
+		async function load() {
+			const data = await getCategories();
+			if (active && data && data.length > 0) setCategoriesList(data);
+		}
+		load();
+		return () => {
+			active = false;
+		};
+	}, []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "sticky top-[55px] z-40 border-b border-white/10 border-t-0 bg-ink/95 shadow-md backdrop-blur-xl transition-all",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "mx-auto max-w-7xl px-3",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+				"aria-label": "Browse categories",
+				className: "no-scrollbar flex items-center gap-1.5 overflow-x-auto py-2",
+				children: categoriesList.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+					to: "/products/$category",
+					params: { category: c.slug },
+					className: "flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[10px] tracking-[0.18em] whitespace-nowrap text-cream/70 uppercase transition-colors duration-200 hover:bg-cream/10 hover:text-accent",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"aria-hidden": true,
+						className: "text-sm leading-none",
+						style: { color: "var(--gold-soft)" },
+						children: ICONS[c.slug] ?? "◦"
+					}), c.name]
+				}, c.slug))
+			})
 		})
 	});
 }
 function Index() {
+	const trendingCollection = collections.find((c) => c.slug === "trending");
+	const newCollection = collections.find((c) => c.slug === "new");
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-		className: "atelier-home",
+		className: "min-h-screen",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Nav, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hero, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryDock, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "assurance-strip",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {}), "10-Year Ceramic & Cartridge Warranty"] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Truck, {}), "Free Insured Freight Shipping"] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {}), "30-Day Returns"] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Handshake, {}), "Trade & Contractor Program"] })
-				]
+				className: "bg-ink pt-14 pb-4 text-center",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[10px] tracking-[0.42em] uppercase text-accent font-medium",
+					children: "What We Distribute"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					className: "mt-3 font-serif text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.06] font-light text-cream",
+					children: ["Curated Building Materials.", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "block italic text-accent",
+						children: "One standard of supply."
+					})]
+				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeaturedFixtures, {}),
+			trendingCollection && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "bg-ink",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryRow, { category: trendingCollection })
+			}),
+			newCollection && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "bg-ink",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryRow, { category: newCollection })
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShopByCategory, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Milestone, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Partners, {}),
@@ -749,7 +733,8 @@ function Index() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Gallery, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Legacy, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Contact, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WhatsAppButton, {})
 		]
 	});
 }

@@ -141,7 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 import { CartDrawer } from "@/components/site/cart";
-
+import { CustomCursor } from "@/components/site/custom-cursor";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -153,7 +153,7 @@ function RootComponent() {
         <Outlet />
         <Toaster />
         <CartDrawer />
-
+        <CustomCursor />
       </CartProvider>
     </QueryClientProvider>
   );

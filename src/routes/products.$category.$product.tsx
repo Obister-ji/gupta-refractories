@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
-import { productPhoto, displayPrice } from "@/components/site/product-row";
+import { WhatsAppButton } from "@/components/site/contact";
 import { getProduct, type Product } from "@/data/products";
 import { useCart } from "@/hooks/use-cart";
 import { getProducts } from "@/lib/db";
@@ -72,9 +72,9 @@ function ProductDetailPage() {
   const isUnavailable = product.badge === "out_of_stock" || product.badge === "coming_soon";
 
   return (
-    <main className="catalog-page min-h-screen">
+    <main className="bg-ink min-h-screen text-cream">
       <Nav />
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-24">
+      <div className="mx-auto max-w-6xl px-6 pt-36 pb-24 sm:pt-44">
         {/* Back Link */}
         <Link
           to="/products/$category"
@@ -89,7 +89,7 @@ function ProductDetailPage() {
           {/* Product Image Area */}
           <div className="relative aspect-square overflow-hidden bg-muted/10 rounded-lg border border-cream/10">
             <img
-              src={productPhoto(product)}
+              src={product.image}
               alt={product.name}
               className={`w-full h-full object-cover transition-opacity duration-300 ${
                 isUnavailable ? "opacity-40" : "opacity-100"
@@ -114,7 +114,7 @@ function ProductDetailPage() {
 
               <div className="mt-6 flex items-center gap-6">
                 <p className="text-xl font-light text-accent tracking-wide uppercase">
-                  {displayPrice(product)} <small>{product.unit}</small>
+                  Price on Request
                 </p>
 
                 {/* Availability status badge */}
@@ -138,7 +138,10 @@ function ProductDetailPage() {
               <p className="text-sm leading-relaxed text-cream/70">{product.description}</p>
 
               {/* Specs & Attributes */}
-              <details open className="spec-panel"><summary>Technical specifications</summary>
+              <div className="mt-8 space-y-3">
+                <h3 className="text-xs tracking-[0.22em] text-cream/55 uppercase font-medium">
+                  Specifications
+                </h3>
                 <div className="grid grid-cols-2 gap-y-3 gap-x-6 text-sm border-t border-cream/5 pt-3">
                   {product.size && (
                     <div className="flex justify-between border-b border-cream/5 pb-2">
@@ -159,9 +162,7 @@ function ProductDetailPage() {
                     </div>
                   )}
                 </div>
-              </details>
-              <details className="spec-panel"><summary>Dimensions &amp; CAD drawings</summary><p>{product.size && <>{product.size}. </>}<a href="/#contact">Request the dimensioned drawing</a> for this model.</p></details>
-              <details className="spec-panel"><summary>Installation guides</summary><p><a href="/#contact">Contact the showroom</a> for the manufacturer’s installation guide.</p></details>
+              </div>
             </div>
 
             {/* Actions Area */}
@@ -170,14 +171,14 @@ function ProductDetailPage() {
               {!isUnavailable && (
                 <div className="flex items-center border border-cream/20 rounded h-12">
                   <button
-                    aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
                   <span className="px-4 text-sm font-medium w-12 text-center">{quantity}</span>
                   <button
-                    aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}
+                    onClick={() => setQuantity(quantity + 1)}
                     className="px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
@@ -202,7 +203,7 @@ function ProductDetailPage() {
         </div>
       </div>
       <Footer />
-
+      <WhatsAppButton />
     </main>
   );
 }
