@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { categories as staticCategories } from "@/data/products";
-import { getSupabaseCategories } from "@/lib/supabase";
+import { getCategories } from "@/lib/db";
 
 const ICONS: Record<string, string> = {
   tiles: "▦",
@@ -22,7 +22,7 @@ export function CategoryDock() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const data = await getSupabaseCategories();
+      const data = await getCategories();
       if (active && data && data.length > 0) {
         setCategoriesList(data);
       }

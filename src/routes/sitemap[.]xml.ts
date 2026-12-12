@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getSupabaseCategories, getSupabaseProducts } from "@/lib/supabase";
+import { getCategories, getProducts } from "@/lib/db";
 import { SITE_URL } from "@/lib/seo";
 
 const esc = (s: string) =>
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const [cats, products] = await Promise.all([getSupabaseCategories(), getSupabaseProducts()]);
+        const [cats, products] = await Promise.all([getCategories(), getProducts()]);
         const today = new Date().toISOString().slice(0, 10);
         const urls: { loc: string; priority: string }[] = [
           { loc: `${SITE_URL}/`, priority: "1.0" },

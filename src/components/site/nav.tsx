@@ -25,7 +25,6 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ease-out flex items-center ${

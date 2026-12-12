@@ -4,14 +4,14 @@ import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { WhatsAppButton } from "@/components/site/contact";
 import { ProductCard } from "@/components/site/product-row";
-import { getCategory, type Category, type Product, COLOR_SWATCHES } from "@/data/products";
-import { getSupabaseProducts, getSupabaseCategories } from "@/lib/supabase";
+import { COLOR_SWATCHES, type Category, type Product } from "@/data/products";
+import { getProducts, getCategories } from "@/lib/db";
 import { canonicalLink, absoluteUrl, jsonLd, breadcrumbSchema, SITE_NAME } from "@/lib/seo";
 import { X, Filter, SlidersHorizontal, ArrowUpDown } from "lucide-react";
 
 export const Route = createFileRoute("/products/$category")({
   loader: async ({ params }) => {
-    const cats = await getSupabaseCategories();
+    const cats = await getCategories();
     const matched = cats.find((c) => c.slug === params.category);
     if (matched) {
       return { 
@@ -79,12 +79,12 @@ function CategoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Load products from Supabase/fallback
+  // Load products from MongoDB/fallback
   useEffect(() => {
     let active = true;
     async function load() {
       setLoading(true);
-      const dbProducts = await getSupabaseProducts();
+      const dbProducts = await getProducts();
       if (active) {
         // Filter by category
         const filtered = dbProducts.filter((p) => p.categorySlug === category.slug);
@@ -107,9 +107,15 @@ function CategoryPage() {
 
   // Get available filter values dynamically based on products in this category
   const filterOptions = useMemo(() => {
-    const brands = Array.from(new Set(products.map((p) => p.brand).filter(Boolean)));
-    const colors = Array.from(new Set(products.map((p) => p.color).filter(Boolean)));
-    const finishes = Array.from(new Set(products.map((p) => p.finish).filter(Boolean)));
+    const brands = Array.from(
+      new Set(products.map((p) => p.brand).filter((v): v is string => Boolean(v))),
+    );
+    const colors = Array.from(
+      new Set(products.map((p) => p.color).filter((v): v is string => Boolean(v))),
+    );
+    const finishes = Array.from(
+      new Set(products.map((p) => p.finish).filter((v): v is string => Boolean(v))),
+    );
 
     return { brands, colors, finishes };
   }, [products]);

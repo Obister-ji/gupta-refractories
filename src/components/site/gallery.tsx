@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Reveal } from "./reveal";
-import { getSupabaseGallery, type GalleryShot } from "@/lib/supabase";
+import { getGallery, type GalleryShot } from "@/lib/db";
 
 export function Gallery() {
   const [shots, setShots] = useState<GalleryShot[]>([]);
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
-    getSupabaseGallery().then(data => {
+    getGallery().then(data => {
       setShots(data);
     });
   }, []);

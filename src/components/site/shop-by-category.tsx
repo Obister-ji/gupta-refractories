@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { getSupabaseCategories, type DbCategory } from "@/lib/supabase";
+import { getCategories, type DbCategory } from "@/lib/db";
 import { Reveal } from "./reveal";
 
 const ICONS: Record<string, string> = {
@@ -23,7 +23,7 @@ export function ShopByCategory() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const data = await getSupabaseCategories();
+      const data = await getCategories();
       if (active) {
         setCategories(data);
         setLoading(false);

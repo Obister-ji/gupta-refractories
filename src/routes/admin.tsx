@@ -2,25 +2,35 @@ import { useState, useEffect, useMemo } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
-import { 
-  supabase, 
-  getSupabaseProducts, 
-  getSupabaseTestimonials, 
-  getSupabaseGallery, 
-  getSupabasePartners,
-  getSupabaseCategories,
-  saveSupabaseCategory,
+import {
+  getProducts,
+  getTestimonials,
+  getGallery,
+  getPartners,
+  getCategories,
+  saveCategory,
+  getAdminSession,
+  loginAdmin,
+  logoutAdmin,
+  saveProduct,
+  deleteProduct,
+  saveTestimonial,
+  deleteTestimonial,
+  saveGalleryItem,
+  deleteGalleryItem,
+  savePartner,
+  deletePartner,
   type GalleryShot,
   type Partner,
-  type DbCategory
-} from "@/lib/supabase";
+  type DbCategory,
+} from "@/lib/db";
 import { type Product, type ProductBadge } from "@/data/products";
 import { type Testimonial } from "@/data/testimonials";
 import { toast } from "sonner";
 import { Trash2, Edit, Plus, LogOut, Lock, Image as ImageIcon, MessageSquare, ShoppingBag, X, Search, ShieldCheck, FolderOpen } from "lucide-react";
 
 // Local admin/admin123 fallback login is disabled for now (insecure on a public site).
-// Flip to true to re-enable it; Supabase login is unaffected.
+// Flip to true to re-enable it when MongoDB Atlas is not configured.
 const ENABLE_FALLBACK_LOGIN = false;
 
 export const Route = createFileRoute("/admin")({
@@ -32,6 +42,7 @@ export const Route = createFileRoute("/admin")({
 
 function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [mongoConfigured, setMongoConfigured] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [activeTab, setActiveTab] = useState<"products" | "testimonials" | "gallery" | "partners" | "categories">("products");
@@ -106,22 +117,32 @@ function AdminPage() {
     blurb: "",
   });
 
-  // Try checking login state from supabase or local storage fallback
+  // Check login state from server session cookie or local storage fallback
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const fallbackAuth = sessionStorage.getItem("admin_auth");
-      if (ENABLE_FALLBACK_LOGIN && fallbackAuth === "true") {
-        setIsLoggedIn(true);
-      }
-    }
-
-    if (supabase) {
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
+    let active = true;
+    getAdminSession()
+      .then((session) => {
+        if (!active) return;
+        setMongoConfigured(session.configured);
+        if (session.authenticated) {
+          setIsLoggedIn(true);
+          return;
+        }
+        if (
+          !session.configured &&
+          ENABLE_FALLBACK_LOGIN &&
+          typeof window !== "undefined" &&
+          sessionStorage.getItem("admin_auth") === "true"
+        ) {
           setIsLoggedIn(true);
         }
+      })
+      .catch((err) => {
+        console.error("Failed to verify admin session", err);
       });
-    }
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Fetch data
@@ -137,72 +158,67 @@ function AdminPage() {
 
   async function loadCategories() {
     setLoadingCategories(true);
-    const data = await getSupabaseCategories();
+    const data = await getCategories();
     setCategories(data);
     setLoadingCategories(false);
   }
 
   async function loadProducts() {
     setLoadingProducts(true);
-    const data = await getSupabaseProducts();
+    const data = await getProducts();
     setProducts(data);
     setLoadingProducts(false);
   }
 
   async function loadTestimonials() {
     setLoadingTestimonials(true);
-    const data = await getSupabaseTestimonials();
+    const data = await getTestimonials();
     setTestimonialsList(data);
     setLoadingTestimonials(false);
   }
 
   async function loadGallery() {
     setLoadingGallery(true);
-    const data = await getSupabaseGallery();
+    const data = await getGallery();
     setGalleryList(data);
     setLoadingGallery(false);
   }
 
   async function loadPartners() {
     setLoadingPartners(true);
-    const data = await getSupabasePartners();
+    const data = await getPartners();
     setPartnersList(data);
     setLoadingPartners(false);
   }
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (supabase) {
-      try {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: username,
-          password: password,
-        });
-        if (error) throw error;
+    try {
+      const res = await loginAdmin(username, password);
+      if (res.ok) {
         setIsLoggedIn(true);
         toast.success("Logged in successfully");
-      } catch (err: any) {
-        toast.error(err.message || "Failed to log in");
+        return;
       }
-    } else {
-      // Local fallback auth (disabled for now; set ENABLE_FALLBACK_LOGIN = true to re-enable)
-      if (!ENABLE_FALLBACK_LOGIN) {
-        toast.error("Admin login is currently disabled.");
-      } else if (username === "admin" && password === "admin123") {
+      if (!mongoConfigured && ENABLE_FALLBACK_LOGIN && username === "admin" && password === "admin123") {
         setIsLoggedIn(true);
         if (typeof window !== "undefined") {
           sessionStorage.setItem("admin_auth", "true");
         }
         toast.success("Logged in successfully (Fallback)");
-      } else {
-        toast.error("Invalid credentials.");
+        return;
       }
+      toast.error(res.error || "Invalid credentials.");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to log in");
     }
   };
 
   const handleLogout = async () => {
-    if (supabase) {
-      await supabase.auth.signOut();
+    try {
+      await logoutAdmin();
+    } catch (err) {
+      console.error("Failed to clear server session", err);
     }
     setIsLoggedIn(false);
     if (typeof window !== "undefined") {
@@ -260,8 +276,8 @@ function AdminPage() {
     const productPayload = {
       name: productFormData.name,
       slug: slug,
-      category_slug: productFormData.categorySlug,
-      category_name: matchedCategory ? matchedCategory.name : "Tiles",
+      categorySlug: productFormData.categorySlug,
+      categoryName: matchedCategory ? matchedCategory.name : "Tiles",
       brand: productFormData.brand,
       price: productFormData.price ? Number(productFormData.price) : null,
       unit: productFormData.unit,
@@ -270,47 +286,39 @@ function AdminPage() {
       size: productFormData.size || null,
       finish: productFormData.finish,
       description: productFormData.description,
-      image_url: productFormData.image || "/assets/logo.jpg",
+      image: productFormData.image || "/logo.jpg",
+      ...(editingProduct ? { originalSlug: editingProduct.slug } : {}),
     };
 
-    if (supabase) {
+    if (mongoConfigured) {
       try {
-        if (editingProduct) {
-          const { error } = await supabase
-            .from("products")
-            .update(productPayload)
-            .eq("slug", editingProduct.slug);
-          if (error) throw error;
-          toast.success("Product updated successfully");
-        } else {
-          const { error } = await supabase.from("products").insert([productPayload]);
-          if (error) throw error;
-          toast.success("Product added successfully");
-        }
+        await saveProduct(productPayload);
+        toast.success(editingProduct ? "Product updated successfully" : "Product added successfully");
         setIsProductFormOpen(false);
         loadProducts();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to save product");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to save product");
       }
     } else {
       const currentList = [...products];
       if (editingProduct) {
         const idx = currentList.findIndex((p) => p.slug === editingProduct.slug);
         if (idx > -1) {
+          const existing = currentList[idx]!;
           currentList[idx] = {
-            ...currentList[idx],
+            ...existing,
             name: productFormData.name,
             brand: productFormData.brand,
-            price: productFormData.price ? Number(productFormData.price) : undefined,
             unit: productFormData.unit,
-            badge: (productFormData.badge || undefined) as ProductBadge,
             color: productFormData.color,
-            size: productFormData.size || undefined,
             finish: productFormData.finish,
             description: productFormData.description,
             categorySlug: productFormData.categorySlug,
             categoryName: matchedCategory ? matchedCategory.name : "Tiles",
-            image: productFormData.image || "/assets/logo.jpg",
+            image: productFormData.image || "/logo.jpg",
+            ...(productFormData.price ? { price: Number(productFormData.price) } : {}),
+            ...(productFormData.badge ? { badge: productFormData.badge as ProductBadge } : {}),
+            ...(productFormData.size ? { size: productFormData.size } : {}),
           };
         }
       } else {
@@ -320,14 +328,14 @@ function AdminPage() {
           categoryName: matchedCategory ? matchedCategory.name : "Tiles",
           name: productFormData.name,
           brand: productFormData.brand,
-          price: productFormData.price ? Number(productFormData.price) : undefined,
           unit: productFormData.unit,
-          badge: (productFormData.badge || undefined) as ProductBadge,
           color: productFormData.color,
-          size: productFormData.size || undefined,
           finish: productFormData.finish,
           description: productFormData.description,
-          image: productFormData.image || "/assets/logo.jpg",
+          image: productFormData.image || "/logo.jpg",
+          ...(productFormData.price ? { price: Number(productFormData.price) } : {}),
+          ...(productFormData.badge ? { badge: productFormData.badge as ProductBadge } : {}),
+          ...(productFormData.size ? { size: productFormData.size } : {}),
         });
       }
       localStorage.setItem("gupta_products", JSON.stringify(currentList));
@@ -340,14 +348,13 @@ function AdminPage() {
   const handleDeleteProduct = async (slug: string) => {
     if (!confirm("Are you sure you want to delete this product?")) return;
 
-    if (supabase) {
+    if (mongoConfigured) {
       try {
-        const { error } = await supabase.from("products").delete().eq("slug", slug);
-        if (error) throw error;
+        await deleteProduct(slug);
         toast.success("Product deleted");
         loadProducts();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to delete product");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to delete product");
       }
     } else {
       const newList = products.filter((p) => p.slug !== slug);
@@ -386,29 +393,22 @@ function AdminPage() {
       role: testimonialFormData.role,
     };
 
-    if (supabase) {
+    if (mongoConfigured) {
       try {
-        if (editingTestimonial) {
-          const { error } = await supabase
-            .from("testimonials")
-            .update(payload)
-            .eq("id", (editingTestimonial as any).id);
-          if (error) throw error;
-          toast.success("Testimonial updated");
-        } else {
-          const { error } = await supabase.from("testimonials").insert([payload]);
-          if (error) throw error;
-          toast.success("Testimonial added");
-        }
+        await saveTestimonial({
+          ...(editingTestimonial?.id ? { id: editingTestimonial.id } : {}),
+          ...payload,
+        });
+        toast.success(editingTestimonial ? "Testimonial updated" : "Testimonial added");
         setIsTestimonialFormOpen(false);
         loadTestimonials();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to save testimonial");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to save testimonial");
       }
     } else {
       const currentList = [...testimonialsList];
       if (editingTestimonial) {
-        const idStr = (editingTestimonial as any).id;
+        const idStr = editingTestimonial.id;
         const idx = Number(idStr);
         if (!isNaN(idx) && idx >= 0 && idx < currentList.length) {
           currentList[idx] = payload;
@@ -429,14 +429,13 @@ function AdminPage() {
   const handleDeleteTestimonial = async (t: Testimonial, index: number) => {
     if (!confirm("Are you sure you want to delete this testimonial?")) return;
 
-    if (supabase && (t as any).id) {
+    if (mongoConfigured && t.id) {
       try {
-        const { error } = await supabase.from("testimonials").delete().eq("id", (t as any).id);
-        if (error) throw error;
+        await deleteTestimonial(t.id);
         toast.success("Testimonial deleted");
         loadTestimonials();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to delete testimonial");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to delete testimonial");
       }
     } else {
       const newList = testimonialsList.filter((_, idx) => idx !== index);
@@ -468,43 +467,35 @@ function AdminPage() {
   const handleSaveGallery = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
-      image_url: galleryFormData.src,
-      alt_text: galleryFormData.alt,
+      src: galleryFormData.src,
+      alt: galleryFormData.alt,
     };
 
-    if (supabase) {
+    if (mongoConfigured) {
       try {
-        if (editingGallery && editingGallery.id) {
-          const { error } = await supabase
-            .from("gallery")
-            .update(payload)
-            .eq("id", editingGallery.id);
-          if (error) throw error;
-          toast.success("Gallery item updated");
-        } else {
-          const { error } = await supabase.from("gallery").insert([payload]);
-          if (error) throw error;
-          toast.success("Gallery item added");
-        }
+        await saveGalleryItem({
+          ...(editingGallery?.id ? { id: editingGallery.id } : {}),
+          ...payload,
+        });
+        toast.success(editingGallery ? "Gallery item updated" : "Gallery item added");
         setIsGalleryFormOpen(false);
         loadGallery();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to save gallery item");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to save gallery item");
       }
     } else {
       const currentList = [...galleryList];
-      const payloadFormat = { src: galleryFormData.src, alt: galleryFormData.alt };
       if (editingGallery) {
         const idStr = editingGallery.id;
         const idx = Number(idStr);
         if (!isNaN(idx) && idx >= 0 && idx < currentList.length) {
-          currentList[idx] = payloadFormat;
+          currentList[idx] = payload;
         } else {
           const findIdx = currentList.findIndex(g => g.src === editingGallery.src);
-          if (findIdx > -1) currentList[findIdx] = payloadFormat;
+          if (findIdx > -1) currentList[findIdx] = payload;
         }
       } else {
-        currentList.push(payloadFormat);
+        currentList.push(payload);
       }
       localStorage.setItem("gupta_gallery", JSON.stringify(currentList));
       setGalleryList(currentList);
@@ -516,14 +507,13 @@ function AdminPage() {
   const handleDeleteGallery = async (g: GalleryShot, index: number) => {
     if (!confirm("Are you sure you want to delete this gallery item?")) return;
 
-    if (supabase && g.id) {
+    if (mongoConfigured && g.id) {
       try {
-        const { error } = await supabase.from("gallery").delete().eq("id", g.id);
-        if (error) throw error;
+        await deleteGalleryItem(g.id);
         toast.success("Gallery item deleted");
         loadGallery();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to delete gallery item");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to delete gallery item");
       }
     } else {
       const newList = galleryList.filter((_, idx) => idx !== index);
@@ -556,42 +546,34 @@ function AdminPage() {
     e.preventDefault();
     const payload = {
       name: partnerFormData.name,
-      logo_url: partnerFormData.logoUrl,
+      logoUrl: partnerFormData.logoUrl,
     };
 
-    if (supabase) {
+    if (mongoConfigured) {
       try {
-        if (editingPartner && editingPartner.id) {
-          const { error } = await supabase
-            .from("partners")
-            .update(payload)
-            .eq("id", editingPartner.id);
-          if (error) throw error;
-          toast.success("Dealership updated");
-        } else {
-          const { error } = await supabase.from("partners").insert([payload]);
-          if (error) throw error;
-          toast.success("Dealership added");
-        }
+        await savePartner({
+          ...(editingPartner?.id ? { id: editingPartner.id } : {}),
+          ...payload,
+        });
+        toast.success(editingPartner ? "Dealership updated" : "Dealership added");
         setIsPartnerFormOpen(false);
         loadPartners();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to save dealership");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to save dealership");
       }
     } else {
       const currentList = [...partnersList];
-      const formatPayload = { name: partnerFormData.name, logoUrl: partnerFormData.logoUrl };
       if (editingPartner) {
         const idStr = editingPartner.id;
         const idx = Number(idStr);
         if (!isNaN(idx) && idx >= 0 && idx < currentList.length) {
-          currentList[idx] = formatPayload;
+          currentList[idx] = payload;
         } else {
           const findIdx = currentList.findIndex(p => p.name === editingPartner.name);
-          if (findIdx > -1) currentList[findIdx] = formatPayload;
+          if (findIdx > -1) currentList[findIdx] = payload;
         }
       } else {
-        currentList.push(formatPayload);
+        currentList.push(payload);
       }
       localStorage.setItem("gupta_partners", JSON.stringify(currentList));
       setPartnersList(currentList);
@@ -603,14 +585,13 @@ function AdminPage() {
   const handleDeletePartner = async (p: Partner, index: number) => {
     if (!confirm("Are you sure you want to delete this dealership brand?")) return;
 
-    if (supabase && p.id) {
+    if (mongoConfigured && p.id) {
       try {
-        const { error } = await supabase.from("partners").delete().eq("id", p.id);
-        if (error) throw error;
+        await deletePartner(p.id);
         toast.success("Dealership deleted");
         loadPartners();
-      } catch (err: any) {
-        toast.error(err.message || "Failed to delete dealership");
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to delete dealership");
       }
     } else {
       const newList = partnersList.filter((_, idx) => idx !== index);
@@ -650,17 +631,43 @@ function AdminPage() {
       blurb: categoryFormData.blurb,
     };
 
-    await saveSupabaseCategory(payload);
-    toast.success("Category saved successfully");
-    setIsCategoryFormOpen(false);
-    loadCategories();
+    if (mongoConfigured) {
+      try {
+        await saveCategory(payload);
+        toast.success("Category saved successfully");
+        setIsCategoryFormOpen(false);
+        loadCategories();
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to save category");
+      }
+    } else {
+      const list = [...categories];
+      const idx = list.findIndex((c) => c.slug === payload.slug);
+      if (idx > -1) list[idx] = payload;
+      else list.push(payload);
+      localStorage.setItem("gupta_categories", JSON.stringify(list));
+      setCategories(list);
+      setIsCategoryFormOpen(false);
+      toast.success("Category saved locally");
+    }
   };
 
   const handleDeleteCategory = async (slug: string) => {
     if (!confirm("Are you sure you want to delete this category? Any products currently in this category will remain, but the category itself will be removed.")) return;
-    await saveSupabaseCategory({ slug, name: "" }, true);
-    toast.success("Category deleted");
-    loadCategories();
+    if (mongoConfigured) {
+      try {
+        await saveCategory({ slug, name: "" }, true);
+        toast.success("Category deleted");
+        loadCategories();
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to delete category");
+      }
+    } else {
+      const list = categories.filter((c) => c.slug !== slug);
+      localStorage.setItem("gupta_categories", JSON.stringify(list));
+      setCategories(list);
+      toast.success("Category deleted locally");
+    }
   };
 
   // Products filtering helpers
@@ -727,7 +734,7 @@ function AdminPage() {
             >
               Sign In
             </button>
-            <p className="text-[10px] text-center text-cream/40">Default Credentials: admin / admin123</p>
+            <p className="text-[10px] text-center text-cream/40">Sign in with your configured admin credentials</p>
           </form>
         </div>
         <Footer />

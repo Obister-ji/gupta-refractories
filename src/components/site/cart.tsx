@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { saveQuoteRequest } from "@/lib/supabase";
+import { saveQuoteRequest } from "@/lib/db";
 import { Trash2, Plus, Minus } from "lucide-react";
 import { toast } from "sonner";
 

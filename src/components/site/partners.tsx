@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { Reveal } from "./reveal";
-import { getSupabasePartners, type Partner } from "@/lib/supabase";
+import { getPartners, type Partner } from "@/lib/db";
 
 export function Partners() {
   const [partnerList, setPartnerList] = useState<Partner[]>([]);
 
   useEffect(() => {
-    getSupabasePartners().then(data => {
+    getPartners().then(data => {
       setPartnerList(data);
     });
   }, []);

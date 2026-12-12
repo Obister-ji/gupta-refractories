@@ -5,14 +5,14 @@ import { Footer } from "@/components/site/footer";
 import { WhatsAppButton } from "@/components/site/contact";
 import { getProduct, type Product } from "@/data/products";
 import { useCart } from "@/hooks/use-cart";
-import { getSupabaseProducts } from "@/lib/supabase";
+import { getProducts } from "@/lib/db";
 import { canonicalLink, absoluteUrl, jsonLd, productSchema, breadcrumbSchema, SITE_NAME } from "@/lib/seo";
 import { Plus, Minus, Check, X } from "lucide-react";
 
 export const Route = createFileRoute("/products/$category/$product")({
   loader: async ({ params }) => {
     // Attempt dynamic fetch from database, fallback to static
-    const dbProducts = await getSupabaseProducts();
+    const dbProducts = await getProducts();
     const product = dbProducts.find(
       (p) => p.categorySlug === params.category && p.slug === params.product
     );

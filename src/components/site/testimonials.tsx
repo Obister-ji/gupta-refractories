@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { type Testimonial } from "@/data/testimonials";
-import { getSupabaseTestimonials } from "@/lib/supabase";
+import { getTestimonials } from "@/lib/db";
 import { Reveal } from "./reveal";
 
 function TestimonialCard({ item }: { item: Testimonial }) {
@@ -39,7 +39,7 @@ export function Testimonials() {
   const [list, setList] = useState<Testimonial[]>([]);
 
   useEffect(() => {
-    getSupabaseTestimonials().then(data => {
+    getTestimonials().then(data => {
       setList(data);
     });
   }, []);

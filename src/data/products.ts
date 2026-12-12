@@ -24,6 +24,7 @@ export type ProductInput = {
 };
 
 export type Product = ProductInput & {
+  id?: string;
   slug: string;
   categorySlug: string;
   categoryName: string;

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { collections } from "@/data/products";
 import { CategoryRow } from "./product-row";
-import { getDynamicCategoriesWithProducts, type CategoryWithProducts } from "@/lib/supabase";
+import { getDynamicCategoriesWithProducts, type CategoryWithProducts } from "@/lib/db";
 
 export function Products() {
   const [categoriesList, setCategoriesList] = useState<CategoryWithProducts[]>([]);
