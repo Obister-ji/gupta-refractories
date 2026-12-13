@@ -27,6 +27,7 @@ import {
 import { type Product, type ProductBadge } from "@/data/products";
 import { type Testimonial } from "@/data/testimonials";
 import { toast } from "sonner";
+import { ImageUpload } from "@/components/admin-image-upload";
 import { Trash2, Edit, Plus, LogOut, Lock, Image as ImageIcon, MessageSquare, ShoppingBag, X, Search, ShieldCheck, FolderOpen } from "lucide-react";
 
 // Local admin/admin123 fallback login is disabled for now (insecure on a public site).
@@ -1087,6 +1088,7 @@ function AdminPage() {
 
                       <div>
                         <label className="block text-[10px] tracking-widest text-cream/60 uppercase mb-1">Product Image URL</label>
+                        <ImageUpload onUploaded={(url) => setProductFormData((f) => ({ ...f, image: url }))} />
                         <input
                           type="text"
                           value={productFormData.image}
@@ -1310,6 +1312,7 @@ function AdminPage() {
 
                   <div>
                     <label className="block text-[10px] tracking-widest text-cream/60 uppercase mb-1">Logo URL (Optional)</label>
+                    <ImageUpload maxSide={800} label="Upload logo" onUploaded={(url) => setPartnerFormData((f) => ({ ...f, logoUrl: url }))} />
                     <input
                       type="text"
                       value={partnerFormData.logoUrl}
@@ -1433,6 +1436,7 @@ function AdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-[10px] tracking-widest text-cream/60 uppercase mb-1">Image URL</label>
+                    <ImageUpload onUploaded={(url) => setGalleryFormData((f) => ({ ...f, src: url }))} />
                     <input
                       type="text"
                       required

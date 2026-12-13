@@ -146,6 +146,13 @@ const submitQuoteServerFn = createServerFn({ method: "POST" })
     return mongoSaveQuoteRequest(data);
   });
 
+const uploadImageServerFn = createServerFn({ method: "POST" })
+  .validator((data: { dataUrl: string }) => data)
+  .handler(async ({ data }) => {
+    const { mongoSaveImage } = await import("@/lib/mongodb.server");
+    return mongoSaveImage(data.dataUrl);
+  });
+
 const getAdminSessionServerFn = createServerFn({ method: "GET" }).handler(async () => {
   const { getAdminSessionFromCookie } = await import("@/lib/mongodb.server");
   return getAdminSessionFromCookie();
@@ -461,4 +468,10 @@ export async function savePartner(input: {
 
 export async function deletePartner(id: string): Promise<void> {
   await deletePartnerServerFn({ data: { id } });
+}
+
+/** Uploads a (client-compressed) image data URL; resolves to a site-relative URL like /img/<id>. */
+export async function uploadImage(dataUrl: string): Promise<string> {
+  const { id } = await uploadImageServerFn({ data: { dataUrl } });
+  return `/img/${id}`;
 }

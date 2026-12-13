@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ImgIdRouteImport } from './routes/img.$id'
 import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
 import { Route as ProductsCategoryProductRouteImport } from './routes/products.$category.$product'
 
@@ -36,6 +37,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImgIdRoute = ImgIdRouteImport.update({
+  id: '/img/$id',
+  path: '/img/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsCategoryRoute = ProductsCategoryRouteImport.update({
   id: '/products/$category',
   path: '/products/$category',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/img/$id': typeof ImgIdRoute
   '/products/$category': typeof ProductsCategoryRouteWithChildren
   '/products/$category/$product': typeof ProductsCategoryProductRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/img/$id': typeof ImgIdRoute
   '/products/$category': typeof ProductsCategoryRouteWithChildren
   '/products/$category/$product': typeof ProductsCategoryProductRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/img/$id': typeof ImgIdRoute
   '/products/$category': typeof ProductsCategoryRouteWithChildren
   '/products/$category/$product': typeof ProductsCategoryProductRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/img/$id'
     | '/products/$category'
     | '/products/$category/$product'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/img/$id'
     | '/products/$category'
     | '/products/$category/$product'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/img/$id'
     | '/products/$category'
     | '/products/$category/$product'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ImgIdRoute: typeof ImgIdRoute
   ProductsCategoryRoute: typeof ProductsCategoryRouteWithChildren
 }
 
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/img/$id': {
+      id: '/img/$id'
+      path: '/img/$id'
+      fullPath: '/img/$id'
+      preLoaderRoute: typeof ImgIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$category': {
@@ -170,6 +190,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ImgIdRoute: ImgIdRoute,
   ProductsCategoryRoute: ProductsCategoryRouteWithChildren,
 }
 export const routeTree = rootRouteImport

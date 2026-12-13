@@ -2,7 +2,7 @@ import "@tanstack/react-start/server-only";
 import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { MongoClient, ObjectId, type Db } from "mongodb";
+import { Binary, MongoClient, ObjectId, type Db } from "mongodb";
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 import type { Product, ProductBadge } from "@/data/products";
 import { testimonials as defaultTestimonials, type Testimonial } from "@/data/testimonials";
@@ -810,4 +810,47 @@ export async function mongoSaveCategory(category: DbCategory, isDelete = false):
       { upsert: true },
     );
   }
+}
+
+
+// ---------------------------------------------------------------------------
+// Images (uploaded from the admin panel, stored in MongoDB, served at /img/:id)
+// ---------------------------------------------------------------------------
+
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+
+export async function mongoSaveImage(dataUrl: string): Promise<{ id: string }> {
+  requireAdminSession();
+  const db = await getMongoDb();
+  if (!db) throw new Error("MongoDB Atlas is not configured.");
+
+  const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+  if (!match || !match[1] || !match[2]) {
+    throw new Error("Unsupported image. Please upload a JPG, PNG or WebP file.");
+  }
+  const buf = Buffer.from(match[2], "base64");
+  if (buf.length > MAX_IMAGE_BYTES) {
+    throw new Error("Image is too large (max 3 MB after compression).");
+  }
+
+  const res = await db.collection("images").insertOne({
+    contentType: match[1],
+    data: new Binary(buf),
+    size: buf.length,
+    createdAt: new Date(),
+  });
+  return { id: res.insertedId.toString() };
+}
+
+export async function mongoGetImage(
+  id: string,
+): Promise<{ contentType: string; data: Buffer } | null> {
+  if (!ObjectId.isValid(id)) return null;
+  const db = await getMongoDb();
+  if (!db) return null;
+  const doc = await db
+    .collection<{ contentType: string; data: Binary }>("images")
+    .findOne({ _id: new ObjectId(id) });
+  if (!doc) return null;
+  return { contentType: doc.contentType, data: Buffer.from(doc.data.buffer) };
 }
