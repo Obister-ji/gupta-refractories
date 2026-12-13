@@ -9,9 +9,9 @@ import { a as DialogOverlay, i as DialogDescription, n as DialogClose, o as Dial
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { l as Plus, n as Trash2, t as X, u as Minus } from "../_libs/lucide-react.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { a as TSS_SERVER_FUNCTION, i as createServerFn, o as getServerFnById, u as __exportAll } from "./server-DqsLqlAY.mjs";
+import { a as TSS_SERVER_FUNCTION, i as createServerFn, o as getServerFnById, u as __exportAll } from "./server-CesTzqJy.mjs";
 import { t as testimonials } from "./testimonials-BvGD7psq.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-DRSTS_w4.js
+// node_modules/.nitro/vite/services/ssr/assets/router-CWi8pJqj.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var prod_tiles_default = "/assets/prod-tiles-BCzMCrnP.jpg";
@@ -1069,26 +1069,32 @@ var gallery_2_default = "/assets/gallery-2-CIbFuLRw.jpg";
 var hero_showroom_default = "/assets/hero-showroom-BGjVRq5H.jpg";
 var defaultShots = [
 	{
+		id: "default-0",
 		src: gallery_1_default,
 		alt: "Warehouse aisle stocked with tiles and stone slabs"
 	},
 	{
+		id: "default-1",
 		src: hero_showroom_default,
 		alt: "Showroom display of large-format slabs"
 	},
 	{
+		id: "default-2",
 		src: gallery_2_default,
 		alt: "Completed institutional facade clad in tile and granite"
 	},
 	{
+		id: "default-3",
 		src: prod_tiles_default,
 		alt: "Installed marble-look porcelain flooring"
 	},
 	{
+		id: "default-4",
 		src: prod_stone_default,
 		alt: "Kota stone and granite slab detail"
 	},
 	{
+		id: "default-5",
 		src: prod_sanitary_default,
 		alt: "Italian collection sanitaryware installation"
 	}
@@ -1204,8 +1210,22 @@ async function getProducts() {
 	try {
 		const res = await fetchProductsServerFn();
 		if (res.configured) {
-			if (res.items && res.items.length > 0) return res.items;
-			return allProducts;
+			const deletedSet = new Set(res.deletedSlugs ?? []);
+			const dbBySlug = new Map((res.items ?? []).map((p) => [p.slug, p]));
+			const merged = [];
+			for (const base of allProducts) {
+				if (deletedSet.has(base.slug)) {
+					dbBySlug.delete(base.slug);
+					continue;
+				}
+				const override = dbBySlug.get(base.slug);
+				if (override) {
+					merged.push(override);
+					dbBySlug.delete(base.slug);
+				} else merged.push(base);
+			}
+			for (const added of dbBySlug.values()) merged.push(added);
+			return merged;
 		}
 	} catch (err) {
 		console.error("Error loading products from MongoDB, falling back:", err);
@@ -1244,8 +1264,22 @@ async function getGallery() {
 	try {
 		const res = await fetchGalleryServerFn();
 		if (res.configured) {
-			if (res.items && res.items.length > 0) return res.items;
-			return defaultShots;
+			const deletedSet = new Set(res.deletedDefaultIds ?? []);
+			const dbById = new Map((res.items ?? []).filter((g) => Boolean(g.id)).map((g) => [g.id, g]));
+			const merged = [];
+			for (const base of defaultShots) {
+				if (base.id && deletedSet.has(base.id)) {
+					dbById.delete(base.id);
+					continue;
+				}
+				const override = base.id ? dbById.get(base.id) : void 0;
+				if (override && base.id) {
+					merged.push(override);
+					dbById.delete(base.id);
+				} else merged.push(base);
+			}
+			for (const added of dbById.values()) merged.push(added);
+			return merged;
 		}
 	} catch (err) {
 		console.error("Error loading gallery from MongoDB, falling back:", err);
@@ -1298,7 +1332,10 @@ async function saveProduct(input) {
 	await saveProductServerFn({ data: input });
 }
 async function deleteProduct(slug) {
-	await deleteProductServerFn({ data: { slug } });
+	await deleteProductServerFn({ data: {
+		slug,
+		isDefaultSlug: allProducts.some((p) => p.slug === slug)
+	} });
 }
 async function saveTestimonial(input) {
 	await saveTestimonialServerFn({ data: input });
@@ -1824,7 +1861,7 @@ function RootComponent() {
 		] })
 	});
 }
-var $$splitComponentImporter$3 = () => import("./routes-BLyR6U1D.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-D8aPTx1t.mjs");
 var title = "Gupta Refractories, Jhansi — Tiles, Sanitaryware & Refractories";
 var description = "Authorized distributor since 2001 of AGL Tiles, Hindware, Sona, Asian Paints, JK Cement and Ramco boards — plus industrial refractories, in Jhansi, Uttar Pradesh.";
 var Route$5 = createFileRoute("/")({
@@ -1861,7 +1898,7 @@ var Route$5 = createFileRoute("/")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./admin-_zuBNNSI.mjs");
+var $$splitComponentImporter$2 = () => import("./admin-CSVmeZqC.mjs");
 var Route$4 = createFileRoute("/admin")({
 	head: () => ({ meta: [{ title: "Admin — Gupta Refractories" }, {
 		name: "robots",
@@ -1893,7 +1930,7 @@ var Route$2 = createFileRoute("/sitemap.xml")({ server: { handlers: { GET: async
 		"Cache-Control": "public, max-age=0, s-maxage=3600"
 	} });
 } } } });
-var $$splitComponentImporter$1 = () => import("./products._category-BECwQUUt.mjs");
+var $$splitComponentImporter$1 = () => import("./products._category-C9Q0ivE0.mjs");
 var Route$1 = createFileRoute("/products/$category")({
 	loader: async ({ params }) => {
 		const matched = (await getCategories()).find((c) => c.slug === params.category);
@@ -1903,7 +1940,7 @@ var Route$1 = createFileRoute("/products/$category")({
 			blurb: matched.blurb || "",
 			items: []
 		} };
-		const { getCollection } = await import("./products-CI9u1K-P.mjs");
+		const { getCollection } = await import("./products-CENmhXOO.mjs");
 		const coll = getCollection(params.category);
 		if (!coll) throw notFound();
 		return { category: coll };
@@ -1966,7 +2003,7 @@ var Route$1 = createFileRoute("/products/$category")({
 	},
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./products._category._product-qY89ETvG.mjs");
+var $$splitComponentImporter = () => import("./products._category._product-B_K6lQYA.mjs");
 var Route = createFileRoute("/products/$category/$product")({
 	loader: async ({ params }) => {
 		const product = (await getProducts()).find((p) => p.categorySlug === params.category && p.slug === params.product);

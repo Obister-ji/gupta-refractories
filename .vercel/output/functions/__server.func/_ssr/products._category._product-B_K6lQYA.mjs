@@ -1,12 +1,12 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
+import { n as Nav, t as Footer } from "./footer-ByfmOwOe.mjs";
 import { i as WhatsAppButton } from "./contact-CEKlWNoF.mjs";
-import { S as useCart, n as Route } from "./router-DRSTS_w4.mjs";
+import { S as useCart, n as Route } from "./router-CWi8pJqj.mjs";
 import { _ as Check, l as Plus, t as X, u as Minus } from "../_libs/lucide-react.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/products._category._product-qY89ETvG.js
+// node_modules/.nitro/vite/services/ssr/assets/products._category._product-B_K6lQYA.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ProductDetailPage() {

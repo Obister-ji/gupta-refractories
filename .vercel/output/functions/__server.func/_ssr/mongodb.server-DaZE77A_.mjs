@@ -2,9 +2,9 @@ import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { t as require_lib } from "../_libs/mongodb.mjs";
-import { c as getCookie, l as setCookie, s as deleteCookie } from "./server-DqsLqlAY.mjs";
+import { c as getCookie, l as setCookie, s as deleteCookie } from "./server-CesTzqJy.mjs";
 import { t as testimonials } from "./testimonials-BvGD7psq.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/mongodb.server-CNZMWMX4.js
+// node_modules/.nitro/vite/services/ssr/assets/mongodb.server-DaZE77A_.js
 var import_lib = require_lib();
 var envLoaded = false;
 function loadServerEnvOnce() {
@@ -310,14 +310,21 @@ async function mongoGetProducts() {
 	const db = await getMongoDb();
 	if (!db) return {
 		configured: false,
-		items: null
+		items: null,
+		deletedSlugs: []
 	};
+	const docs = await db.collection("products").find({}).sort({
+		createdAt: 1,
+		_id: 1
+	}).toArray();
+	const deletedSlugs = [];
+	const items = [];
+	for (const doc of docs) if (doc._deleted) deletedSlugs.push(doc.slug);
+	else items.push(mapProductDoc(doc));
 	return {
 		configured: true,
-		items: (await db.collection("products").find({}).sort({
-			createdAt: 1,
-			_id: 1
-		}).toArray()).map(mapProductDoc)
+		items,
+		deletedSlugs
 	};
 }
 async function mongoSaveProduct(input) {
@@ -343,14 +350,23 @@ async function mongoSaveProduct(input) {
 	};
 	await db.collection("products").updateOne({ slug: targetSlug }, {
 		$set: doc,
+		$unset: { _deleted: "" },
 		$setOnInsert: { createdAt: /* @__PURE__ */ new Date() }
 	}, { upsert: true });
 }
-async function mongoDeleteProduct(slug) {
+async function mongoDeleteProduct(slug, isDefaultSlug = false) {
 	requireAdminSession();
 	const db = await getMongoDb();
 	if (!db) throw new Error("MongoDB Atlas is not configured.");
-	await db.collection("products").deleteOne({ slug });
+	if (isDefaultSlug) await db.collection("products").updateOne({ slug }, {
+		$set: {
+			slug,
+			_deleted: true,
+			updatedAt: /* @__PURE__ */ new Date()
+		},
+		$setOnInsert: { createdAt: /* @__PURE__ */ new Date() }
+	}, { upsert: true });
+	else await db.collection("products").deleteOne({ slug });
 }
 async function mongoSaveQuoteRequest(quote) {
 	const db = await getMongoDb();
@@ -413,25 +429,42 @@ async function mongoGetGallery() {
 	const db = await getMongoDb();
 	if (!db) return {
 		configured: false,
-		items: null
+		items: null,
+		deletedDefaultIds: []
 	};
+	const docs = await db.collection("gallery").find({}).sort({
+		createdAt: 1,
+		_id: 1
+	}).toArray();
+	const deletedDefaultIds = [];
+	const items = [];
+	for (const d of docs) if (d._deleted && d.defaultId) deletedDefaultIds.push(d.defaultId);
+	else if (!d._deleted) items.push({
+		id: d.defaultId ?? d._id.toString(),
+		src: d.src ?? d.image_url ?? "",
+		alt: d.alt ?? d.alt_text ?? ""
+	});
 	return {
 		configured: true,
-		items: (await db.collection("gallery").find({}).sort({
-			createdAt: 1,
-			_id: 1
-		}).toArray()).map((d) => ({
-			id: d._id.toString(),
-			src: d.src ?? d.image_url ?? "",
-			alt: d.alt ?? d.alt_text ?? ""
-		}))
+		items,
+		deletedDefaultIds
 	};
 }
 async function mongoSaveGallery(input) {
 	requireAdminSession();
 	const db = await getMongoDb();
 	if (!db) throw new Error("MongoDB Atlas is not configured.");
-	if (input.id && import_lib.ObjectId.isValid(input.id)) await db.collection("gallery").updateOne({ _id: new import_lib.ObjectId(input.id) }, { $set: {
+	if (input.id && input.id.startsWith("default-")) await db.collection("gallery").updateOne({ defaultId: input.id }, {
+		$set: {
+			defaultId: input.id,
+			src: input.src,
+			alt: input.alt,
+			updatedAt: /* @__PURE__ */ new Date()
+		},
+		$unset: { _deleted: "" },
+		$setOnInsert: { createdAt: /* @__PURE__ */ new Date() }
+	}, { upsert: true });
+	else if (input.id && import_lib.ObjectId.isValid(input.id)) await db.collection("gallery").updateOne({ _id: new import_lib.ObjectId(input.id) }, { $set: {
 		src: input.src,
 		alt: input.alt,
 		updatedAt: /* @__PURE__ */ new Date()
@@ -446,7 +479,15 @@ async function mongoDeleteGallery(id) {
 	requireAdminSession();
 	const db = await getMongoDb();
 	if (!db) throw new Error("MongoDB Atlas is not configured.");
-	if (import_lib.ObjectId.isValid(id)) await db.collection("gallery").deleteOne({ _id: new import_lib.ObjectId(id) });
+	if (id.startsWith("default-")) await db.collection("gallery").updateOne({ defaultId: id }, {
+		$set: {
+			defaultId: id,
+			_deleted: true,
+			updatedAt: /* @__PURE__ */ new Date()
+		},
+		$setOnInsert: { createdAt: /* @__PURE__ */ new Date() }
+	}, { upsert: true });
+	else if (import_lib.ObjectId.isValid(id)) await db.collection("gallery").deleteOne({ _id: new import_lib.ObjectId(id) });
 }
 async function mongoGetPartners() {
 	const db = await getMongoDb();

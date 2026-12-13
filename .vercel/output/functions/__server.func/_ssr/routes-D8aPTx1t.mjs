@@ -1,12 +1,12 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
+import { n as Nav, t as Footer } from "./footer-ByfmOwOe.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { x as ClientOnly, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { E as collections, T as categories, d as getPartners, l as getCategories, p as getTestimonials, u as getGallery, x as hero_showroom_default } from "./router-DRSTS_w4.mjs";
+import { E as collections, T as categories, d as getPartners, l as getCategories, p as getTestimonials, u as getGallery, x as hero_showroom_default } from "./router-CWi8pJqj.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-import { t as CategoryRow } from "./product-row-BVgc7uNV.mjs";
+import { t as CategoryRow } from "./product-row-CrZeoSge.mjs";
 import { i as WhatsAppButton, n as CountUp, r as Reveal, t as Contact } from "./contact-CEKlWNoF.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-BLyR6U1D.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-D8aPTx1t.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var MOBILE_BREAKPOINT = 768;

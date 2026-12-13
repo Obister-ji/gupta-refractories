@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { S as useCart } from "./router-DRSTS_w4.mjs";
+import { S as useCart } from "./router-CWi8pJqj.mjs";
 import { a as ShoppingCart } from "../_libs/lucide-react.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/product-row-BVgc7uNV.js
+// node_modules/.nitro/vite/services/ssr/assets/product-row-CrZeoSge.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var BADGES = {

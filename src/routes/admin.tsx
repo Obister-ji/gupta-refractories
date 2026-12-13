@@ -887,11 +887,12 @@ function AdminPage() {
                       >
                         <div className="relative aspect-video w-full bg-ink/40 border-b border-cream/10 overflow-hidden">
                           <img 
-                            src={p.image || "/assets/logo.jpg"} 
+                            src={p.image || "/logo.jpg"} 
                             alt={p.name} 
                             className="size-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/assets/logo.jpg";
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = "/logo.jpg";
                             }}
                           />
                           {p.badge && (
@@ -1096,11 +1097,12 @@ function AdminPage() {
                         <div className="flex items-center gap-3 bg-ink/40 p-2.5 rounded border border-cream/10">
                           <div className="size-16 rounded border border-cream/10 overflow-hidden bg-ink/20 flex items-center justify-center shrink-0">
                             <img 
-                              src={productFormData.image || "/assets/logo.jpg"} 
+                              src={productFormData.image || "/logo.jpg"} 
                               alt="Preview" 
                               className="size-full object-cover"
                               onError={(e) => {
-                                (e.target as HTMLImageElement).src = "/assets/logo.jpg";
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = "/logo.jpg";
                               }}
                             />
                           </div>
@@ -1458,11 +1460,12 @@ function AdminPage() {
                   <label className="block text-[10px] tracking-widest text-cream/60 uppercase">Photo Preview</label>
                   <div className="w-full max-w-xs h-48 border border-cream/10 rounded-lg overflow-hidden bg-ink/20 flex items-center justify-center">
                     <img 
-                      src={galleryFormData.src || "/assets/logo.jpg"} 
+                      src={galleryFormData.src || "/logo.jpg"} 
                       alt="Preview" 
                       className="size-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/assets/logo.jpg";
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/logo.jpg";
                       }}
                     />
                   </div>
@@ -1497,11 +1500,12 @@ function AdminPage() {
                   <div key={index} className="border border-cream/10 rounded-lg overflow-hidden bg-background/30 backdrop-blur-xl group flex flex-col justify-between">
                     <div className="relative aspect-video bg-ink/40">
                       <img 
-                        src={g.src} 
+                        src={g.src || "/logo.jpg"} 
                         alt={g.alt} 
                         className="size-full object-cover"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/assets/logo.jpg";
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/logo.jpg";
                         }}
                       />
                     </div>

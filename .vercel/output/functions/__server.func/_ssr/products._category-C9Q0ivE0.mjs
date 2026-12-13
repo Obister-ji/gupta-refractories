@@ -1,13 +1,13 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { h as Outlet, m as useChildMatches, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
+import { n as Nav, t as Footer } from "./footer-ByfmOwOe.mjs";
 import { i as WhatsAppButton } from "./contact-CEKlWNoF.mjs";
-import { n as ProductCard } from "./product-row-BVgc7uNV.mjs";
-import { C as COLOR_SWATCHES, f as getProducts, r as Route$1 } from "./router-DRSTS_w4.mjs";
+import { n as ProductCard } from "./product-row-CrZeoSge.mjs";
+import { C as COLOR_SWATCHES, f as getProducts, r as Route$1 } from "./router-CWi8pJqj.mjs";
 import { h as Funnel, i as SlidersHorizontal, t as X, v as ArrowUpDown } from "../_libs/lucide-react.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/products._category-BECwQUUt.js
+// node_modules/.nitro/vite/services/ssr/assets/products._category-C9Q0ivE0.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function CategoryLayout() {

@@ -1,11 +1,11 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { n as Nav, t as Footer } from "./footer-CRU33boM.mjs";
-import { _ as saveGalleryItem, a as deletePartner, b as saveTestimonial, c as getAdminSession, d as getPartners, f as getProducts, g as saveCategory, h as logoutAdmin, i as deleteGalleryItem, l as getCategories, m as loginAdmin, o as deleteProduct, p as getTestimonials, s as deleteTestimonial, u as getGallery, v as savePartner, y as saveProduct } from "./router-DRSTS_w4.mjs";
+import { n as Nav, t as Footer } from "./footer-ByfmOwOe.mjs";
+import { _ as saveGalleryItem, a as deletePartner, b as saveTestimonial, c as getAdminSession, d as getPartners, f as getProducts, g as saveCategory, h as logoutAdmin, i as deleteGalleryItem, l as getCategories, m as loginAdmin, o as deleteProduct, p as getTestimonials, s as deleteTestimonial, u as getGallery, v as savePartner, y as saveProduct } from "./router-CWi8pJqj.mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 import { c as Search, d as MessageSquare, f as LogOut, g as FolderOpen, l as Plus, m as Image, n as Trash2, o as ShoppingBag, p as Lock, r as SquarePen, s as ShieldCheck, t as X } from "../_libs/lucide-react.mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/admin-_zuBNNSI.js
+// node_modules/.nitro/vite/services/ssr/assets/admin-CSVmeZqC.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ENABLE_FALLBACK_LOGIN = false;
@@ -746,11 +746,12 @@ function AdminPage() {
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "relative aspect-video w-full bg-ink/40 border-b border-cream/10 overflow-hidden",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-													src: p.image || "/assets/logo.jpg",
+													src: p.image || "/logo.jpg",
 													alt: p.name,
 													className: "size-full object-cover group-hover:scale-[1.02] transition-transform duration-200",
 													onError: (e) => {
-														e.target.src = "/assets/logo.jpg";
+														e.currentTarget.onerror = null;
+														e.currentTarget.src = "/logo.jpg";
 													}
 												}), p.badge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "absolute top-2 left-2 text-[8px] font-bold bg-accent text-ink px-2 py-0.5 rounded-full uppercase tracking-wider",
@@ -992,11 +993,12 @@ function AdminPage() {
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 													className: "size-16 rounded border border-cream/10 overflow-hidden bg-ink/20 flex items-center justify-center shrink-0",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-														src: productFormData.image || "/assets/logo.jpg",
+														src: productFormData.image || "/logo.jpg",
 														alt: "Preview",
 														className: "size-full object-cover",
 														onError: (e) => {
-															e.target.src = "/assets/logo.jpg";
+															e.currentTarget.onerror = null;
+															e.currentTarget.src = "/logo.jpg";
 														}
 													})
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -1388,11 +1390,12 @@ function AdminPage() {
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "w-full max-w-xs h-48 border border-cream/10 rounded-lg overflow-hidden bg-ink/20 flex items-center justify-center",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-												src: galleryFormData.src || "/assets/logo.jpg",
+												src: galleryFormData.src || "/logo.jpg",
 												alt: "Preview",
 												className: "size-full object-cover",
 												onError: (e) => {
-													e.target.src = "/assets/logo.jpg";
+													e.currentTarget.onerror = null;
+													e.currentTarget.src = "/logo.jpg";
 												}
 											})
 										})]
@@ -1425,11 +1428,12 @@ function AdminPage() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "relative aspect-video bg-ink/40",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-											src: g.src,
+											src: g.src || "/logo.jpg",
 											alt: g.alt,
 											className: "size-full object-cover",
 											onError: (e) => {
-												e.target.src = "/assets/logo.jpg";
+												e.currentTarget.onerror = null;
+												e.currentTarget.src = "/logo.jpg";
 											}
 										})
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {

@@ -1,5 +1,5 @@
-import { a as TSS_SERVER_FUNCTION, i as createServerFn } from "./server-DqsLqlAY.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/db-CwYakSxm.js
+import { a as TSS_SERVER_FUNCTION, i as createServerFn } from "./server-CesTzqJy.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/db-CTYwuGIV.js
 var createServerRpc = (serverFnMeta, splitImportFn) => {
 	const url = "/_serverFn/" + serverFnMeta.id;
 	return Object.assign(splitImportFn, {
@@ -14,7 +14,7 @@ var fetchProductsServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => fetchProductsServerFn.__executeServer(opts));
 var fetchProductsServerFn = createServerFn({ method: "GET" }).handler(fetchProductsServerFn_createServerFn_handler, async () => {
-	const { mongoGetProducts } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoGetProducts } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoGetProducts();
 });
 var fetchCategoriesServerFn_createServerFn_handler = createServerRpc({
@@ -23,7 +23,7 @@ var fetchCategoriesServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => fetchCategoriesServerFn.__executeServer(opts));
 var fetchCategoriesServerFn = createServerFn({ method: "GET" }).handler(fetchCategoriesServerFn_createServerFn_handler, async () => {
-	const { mongoGetCategories } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoGetCategories } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoGetCategories();
 });
 var fetchTestimonialsServerFn_createServerFn_handler = createServerRpc({
@@ -32,7 +32,7 @@ var fetchTestimonialsServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => fetchTestimonialsServerFn.__executeServer(opts));
 var fetchTestimonialsServerFn = createServerFn({ method: "GET" }).handler(fetchTestimonialsServerFn_createServerFn_handler, async () => {
-	const { mongoGetTestimonials } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoGetTestimonials } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoGetTestimonials();
 });
 var fetchGalleryServerFn_createServerFn_handler = createServerRpc({
@@ -41,7 +41,7 @@ var fetchGalleryServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => fetchGalleryServerFn.__executeServer(opts));
 var fetchGalleryServerFn = createServerFn({ method: "GET" }).handler(fetchGalleryServerFn_createServerFn_handler, async () => {
-	const { mongoGetGallery } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoGetGallery } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoGetGallery();
 });
 var fetchPartnersServerFn_createServerFn_handler = createServerRpc({
@@ -50,7 +50,7 @@ var fetchPartnersServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => fetchPartnersServerFn.__executeServer(opts));
 var fetchPartnersServerFn = createServerFn({ method: "GET" }).handler(fetchPartnersServerFn_createServerFn_handler, async () => {
-	const { mongoGetPartners } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoGetPartners } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoGetPartners();
 });
 var submitQuoteServerFn_createServerFn_handler = createServerRpc({
@@ -59,7 +59,7 @@ var submitQuoteServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => submitQuoteServerFn.__executeServer(opts));
 var submitQuoteServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(submitQuoteServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSaveQuoteRequest } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSaveQuoteRequest } = await import("./mongodb.server-DaZE77A_.mjs");
 	return mongoSaveQuoteRequest(data);
 });
 var getAdminSessionServerFn_createServerFn_handler = createServerRpc({
@@ -68,7 +68,7 @@ var getAdminSessionServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => getAdminSessionServerFn.__executeServer(opts));
 var getAdminSessionServerFn = createServerFn({ method: "GET" }).handler(getAdminSessionServerFn_createServerFn_handler, async () => {
-	const { getAdminSessionFromCookie } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { getAdminSessionFromCookie } = await import("./mongodb.server-DaZE77A_.mjs");
 	return getAdminSessionFromCookie();
 });
 var loginAdminServerFn_createServerFn_handler = createServerRpc({
@@ -77,7 +77,7 @@ var loginAdminServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => loginAdminServerFn.__executeServer(opts));
 var loginAdminServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(loginAdminServerFn_createServerFn_handler, async ({ data }) => {
-	const { authenticateAdmin } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { authenticateAdmin } = await import("./mongodb.server-DaZE77A_.mjs");
 	return authenticateAdmin(data.username, data.password);
 });
 var logoutAdminServerFn_createServerFn_handler = createServerRpc({
@@ -86,7 +86,7 @@ var logoutAdminServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => logoutAdminServerFn.__executeServer(opts));
 var logoutAdminServerFn = createServerFn({ method: "POST" }).handler(logoutAdminServerFn_createServerFn_handler, async () => {
-	const { clearAdminSessionCookie } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { clearAdminSessionCookie } = await import("./mongodb.server-DaZE77A_.mjs");
 	clearAdminSessionCookie();
 	return { ok: true };
 });
@@ -96,7 +96,7 @@ var saveProductServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => saveProductServerFn.__executeServer(opts));
 var saveProductServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(saveProductServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSaveProduct } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSaveProduct } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoSaveProduct(data);
 	return { ok: true };
 });
@@ -106,8 +106,8 @@ var deleteProductServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => deleteProductServerFn.__executeServer(opts));
 var deleteProductServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(deleteProductServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoDeleteProduct } = await import("./mongodb.server-CNZMWMX4.mjs");
-	await mongoDeleteProduct(data.slug);
+	const { mongoDeleteProduct } = await import("./mongodb.server-DaZE77A_.mjs");
+	await mongoDeleteProduct(data.slug, data.isDefaultSlug ?? false);
 	return { ok: true };
 });
 var saveCategoryServerFn_createServerFn_handler = createServerRpc({
@@ -116,7 +116,7 @@ var saveCategoryServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => saveCategoryServerFn.__executeServer(opts));
 var saveCategoryServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(saveCategoryServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSaveCategory } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSaveCategory } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoSaveCategory(data.category, data.isDelete ?? false);
 	return { ok: true };
 });
@@ -126,7 +126,7 @@ var saveTestimonialServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => saveTestimonialServerFn.__executeServer(opts));
 var saveTestimonialServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(saveTestimonialServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSaveTestimonial } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSaveTestimonial } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoSaveTestimonial(data);
 	return { ok: true };
 });
@@ -136,7 +136,7 @@ var deleteTestimonialServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => deleteTestimonialServerFn.__executeServer(opts));
 var deleteTestimonialServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(deleteTestimonialServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoDeleteTestimonial } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoDeleteTestimonial } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoDeleteTestimonial(data.id);
 	return { ok: true };
 });
@@ -146,7 +146,7 @@ var saveGalleryServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => saveGalleryServerFn.__executeServer(opts));
 var saveGalleryServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(saveGalleryServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSaveGallery } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSaveGallery } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoSaveGallery(data);
 	return { ok: true };
 });
@@ -156,7 +156,7 @@ var deleteGalleryServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => deleteGalleryServerFn.__executeServer(opts));
 var deleteGalleryServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(deleteGalleryServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoDeleteGallery } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoDeleteGallery } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoDeleteGallery(data.id);
 	return { ok: true };
 });
@@ -166,7 +166,7 @@ var savePartnerServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => savePartnerServerFn.__executeServer(opts));
 var savePartnerServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(savePartnerServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoSavePartner } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoSavePartner } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoSavePartner(data);
 	return { ok: true };
 });
@@ -176,7 +176,7 @@ var deletePartnerServerFn_createServerFn_handler = createServerRpc({
 	filename: "src/lib/db.ts"
 }, (opts) => deletePartnerServerFn.__executeServer(opts));
 var deletePartnerServerFn = createServerFn({ method: "POST" }).validator((data) => data).handler(deletePartnerServerFn_createServerFn_handler, async ({ data }) => {
-	const { mongoDeletePartner } = await import("./mongodb.server-CNZMWMX4.mjs");
+	const { mongoDeletePartner } = await import("./mongodb.server-DaZE77A_.mjs");
 	await mongoDeletePartner(data.id);
 	return { ok: true };
 });
