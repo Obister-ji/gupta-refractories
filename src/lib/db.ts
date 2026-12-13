@@ -28,12 +28,12 @@ export type {
 };
 
 const defaultShots: GalleryShot[] = [
-  { src: g1, alt: "Warehouse aisle stocked with tiles and stone slabs" },
-  { src: showroom, alt: "Showroom display of large-format slabs" },
-  { src: g2, alt: "Completed institutional facade clad in tile and granite" },
-  { src: tiles, alt: "Installed marble-look porcelain flooring" },
-  { src: stone, alt: "Kota stone and granite slab detail" },
-  { src: sanitary, alt: "Italian collection sanitaryware installation" },
+  { id: "default-0", src: g1, alt: "Warehouse aisle stocked with tiles and stone slabs" },
+  { id: "default-1", src: showroom, alt: "Showroom display of large-format slabs" },
+  { id: "default-2", src: g2, alt: "Completed institutional facade clad in tile and granite" },
+  { id: "default-3", src: tiles, alt: "Installed marble-look porcelain flooring" },
+  { id: "default-4", src: stone, alt: "Kota stone and granite slab detail" },
+  { id: "default-5", src: sanitary, alt: "Italian collection sanitaryware installation" },
 ];
 
 const defaultPartners: Partner[] = [
@@ -173,10 +173,10 @@ const saveProductServerFn = createServerFn({ method: "POST" })
   });
 
 const deleteProductServerFn = createServerFn({ method: "POST" })
-  .validator((data: { slug: string }) => data)
+  .validator((data: { slug: string; isDefaultSlug?: boolean }) => data)
   .handler(async ({ data }) => {
     const { mongoDeleteProduct } = await import("@/lib/mongodb.server");
-    await mongoDeleteProduct(data.slug);
+    await mongoDeleteProduct(data.slug, data.isDefaultSlug ?? false);
     return { ok: true };
   });
 
@@ -244,10 +244,29 @@ export async function getProducts(): Promise<Product[]> {
   try {
     const res = await fetchProductsServerFn();
     if (res.configured) {
-      if (res.items && res.items.length > 0) {
-        return res.items;
+      const deletedSet = new Set(res.deletedSlugs ?? []);
+      const dbBySlug = new Map((res.items ?? []).map((p) => [p.slug, p]));
+      const merged: Product[] = [];
+
+      for (const base of allProducts) {
+        if (deletedSet.has(base.slug)) {
+          dbBySlug.delete(base.slug);
+          continue;
+        }
+        const override = dbBySlug.get(base.slug);
+        if (override) {
+          merged.push(override);
+          dbBySlug.delete(base.slug);
+        } else {
+          merged.push(base);
+        }
       }
-      return allProducts;
+
+      for (const added of dbBySlug.values()) {
+        merged.push(added);
+      }
+
+      return merged;
     }
   } catch (err) {
     console.error("Error loading products from MongoDB, falling back:", err);
@@ -296,10 +315,31 @@ export async function getGallery(): Promise<GalleryShot[]> {
   try {
     const res = await fetchGalleryServerFn();
     if (res.configured) {
-      if (res.items && res.items.length > 0) {
-        return res.items;
+      const deletedSet = new Set(res.deletedDefaultIds ?? []);
+      const dbById = new Map(
+        (res.items ?? []).filter((g): g is GalleryShot & { id: string } => Boolean(g.id)).map((g) => [g.id, g]),
+      );
+      const merged: GalleryShot[] = [];
+
+      for (const base of defaultShots) {
+        if (base.id && deletedSet.has(base.id)) {
+          dbById.delete(base.id);
+          continue;
+        }
+        const override = base.id ? dbById.get(base.id) : undefined;
+        if (override && base.id) {
+          merged.push(override);
+          dbById.delete(base.id);
+        } else {
+          merged.push(base);
+        }
       }
-      return defaultShots;
+
+      for (const added of dbById.values()) {
+        merged.push(added);
+      }
+
+      return merged;
     }
   } catch (err) {
     console.error("Error loading gallery from MongoDB, falling back:", err);
@@ -382,7 +422,8 @@ export async function saveProduct(input: ProductSaveInput): Promise<void> {
 }
 
 export async function deleteProduct(slug: string): Promise<void> {
-  await deleteProductServerFn({ data: { slug } });
+  const isDefaultSlug = allProducts.some((p) => p.slug === slug);
+  await deleteProductServerFn({ data: { slug, isDefaultSlug } });
 }
 
 export async function saveTestimonial(input: {
