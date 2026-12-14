@@ -12,7 +12,9 @@ import { Gallery } from "@/components/site/gallery";
 import { Contact, WhatsAppButton } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { CategoryDock } from "@/components/site/category-dock";
-import { collections } from "@/data/products";
+import { useEffect, useState } from "react";
+import { collections, type Category } from "@/data/products";
+import { getDynamicCollections } from "@/lib/db";
 import { canonicalLink, jsonLd, localBusinessSchema, absoluteUrl } from "@/lib/seo";
 
 const title = "Gupta Refractories, Jhansi — Tiles, Sanitaryware & Refractories";
@@ -37,8 +39,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const trendingCollection = collections.find((c) => c.slug === "trending");
-  const newCollection = collections.find((c) => c.slug === "new");
+  const [liveCollections, setLiveCollections] = useState<Category[]>(collections);
+  useEffect(() => {
+    let active = true;
+    getDynamicCollections()
+      .then((c) => active && setLiveCollections(c))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+  const trendingCollection = liveCollections.find((c) => c.slug === "trending");
+  const newCollection = liveCollections.find((c) => c.slug === "new");
 
   return (
     <main className="min-h-screen">

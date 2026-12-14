@@ -87,7 +87,10 @@ function CategoryPage() {
       const dbProducts = await getProducts();
       if (active) {
         // Filter by category
-        const filtered = dbProducts.filter((p) => p.categorySlug === category.slug);
+        const isBadge = category.slug === "trending" || category.slug === "new";
+        const filtered = dbProducts.filter((p) =>
+          isBadge ? p.badge === category.slug : p.categorySlug === category.slug,
+        );
         setProducts(filtered);
         setLoading(false);
       }

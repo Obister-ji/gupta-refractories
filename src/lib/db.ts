@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { allProducts, type Product } from "@/data/products";
+import { allProducts, collections, type Category, type Product } from "@/data/products";
 import { testimonials as defaultTestimonials, type Testimonial } from "@/data/testimonials";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -403,6 +403,15 @@ export async function getDynamicCategoriesWithProducts(): Promise<CategoryWithPr
       items,
     };
   });
+}
+
+/** Trending / New rows, built from the live (admin-edited) products by badge. */
+export async function getDynamicCollections(): Promise<Category[]> {
+  const dbProducts = await getProducts();
+  return collections.map((c) => ({
+    ...c,
+    items: dbProducts.filter((p) => p.badge === c.slug),
+  }));
 }
 
 // ==============================================================================

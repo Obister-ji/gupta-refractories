@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
-import { collections } from "@/data/products";
+import { collections as staticCollections, type Category } from "@/data/products";
 import { CategoryRow } from "./product-row";
-import { getDynamicCategoriesWithProducts, type CategoryWithProducts } from "@/lib/db";
+import { getDynamicCategoriesWithProducts, getDynamicCollections, type CategoryWithProducts } from "@/lib/db";
 
 export function Products() {
   const [categoriesList, setCategoriesList] = useState<CategoryWithProducts[]>([]);
+  const [collections, setCollections] = useState<Category[]>(staticCollections);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     async function load() {
-      const data = await getDynamicCategoriesWithProducts();
+      const [data, cols] = await Promise.all([
+        getDynamicCategoriesWithProducts(),
+        getDynamicCollections().catch(() => staticCollections),
+      ]);
       if (active) {
+        setCollections(cols);
         setCategoriesList(data);
         setLoading(false);
       }
