@@ -1,102 +1,84 @@
-# Gupta Refractories Legacy
+# Gupta Refractories
 
-Lovable Prompt — Gupta Refractories Website
+Website of **Gupta Refractories** (Gandhi Groups), an authorized distributor of tiles, sanitaryware, paints, cement, boards and industrial refractories in Jhansi, Uttar Pradesh.
 
-Copy everything below into Lovable as your build prompt.
+Live site: <https://www.guptarefractories.co.in>
 
-Build a premium, elegant, minimal e-commerce + portfolio website for Gupta Refractories (Gandhi Groups, since 1965), a legacy building materials and industrial refractories distributor based in Jhansi, Uttar Pradesh, India.
+## Features
 
-Overall Design Direction: Design should feel like an Apple product page — lots of negative space, large confident typography, smooth scroll-triggered animations, full-bleed product imagery, and a restrained black/white/gold color palette (gold as an accent only, echoing the brand's certificate plaques and heritage). Avoid clutter, avoid stock "corporate" templates. Every section should feel intentional, cinematic, and premium — as if this were a 60-year-old family business finally getting the digital presence it deserves.
+- Product catalogue by category, with brand, color and finish filters and individual product pages
+- Homepage rows for Trending and New products, driven by product badges set in the admin
+- Quotation list and enquiry form, which opens a prefilled WhatsApp message
+- Admin panel (`/admin`) to manage products, categories, testimonials, dealerships and gallery, including image upload
+- 3D hero scene (three.js) on desktop
+- SEO: sitemap, robots.txt, canonical URLs, Open Graph and Twitter tags, JSON-LD structured data
 
-Logo & Branding: Use the circular Gupta Refractories emblem logo (arch motif, floral crest, "Gandhi Groups — Since 1965"). Pull the palette from it: black, white, subtle warm gold/cream accents. Typography should pair a refined serif (for headings, echoing the logo's serif wordmark) with a clean modern sans-serif (for body text and UI).
+## Tech stack
 
-Site Structure:
+- [TanStack Start](https://tanstack.com/start) (React 19, file-based routing, server functions)
+- Vite, Nitro (Vercel preset), Tailwind CSS 4
+- three.js for the hero scene
+- MongoDB (Atlas) for products, content, quote requests and uploaded images
+- Hosted on Vercel
 
-Hero Section
+## Getting started
 
-Full-screen, cinematic hero with a large factory/showroom or product lifestyle image
-
-Headline: "Six Decades of Trust. Building India, One Foundation at a Time."
-
-Subheadline: "Authorized distributor of India's leading brands in tiles, sanitaryware, and industrial refractories — Gupta Refractories, Jhansi, since 1965."
-
-Subtle scroll-down indicator, smooth parallax on scroll
-
-Our Legacy / About Strip
-
-Short, confident brand story: founded 1965 under Gandhi Groups, family-run, evolved from refractories for induction and blast furnaces into a full-spectrum building materials distributor
-
-Small horizontal stat row (animated count-up on scroll): "60+ Years", "10+ Brand Partnerships", "Government & Institutional Clients", "Jhansi, Uttar Pradesh"
-
-Product Showcase — Apple-style horizontal/vertical scroll slides Each product category gets its own full-viewport-height slide/section that pins and transitions on scroll (like Apple's iPhone or Watch pages) — large hero image or icon, short elegant copy, then transitions to the next:
-
-Tiles (AGL Tiles, Orientbell Tiles)
-
-Sanitaryware & CP Fittings (Hindware Italian Collection)
-
-Refractories (induction & blast furnace products)
-
-Water Tanks
-
-Hilux / Hicem Boards (Ramco — calcium silicate & fibre cement boards)
-
-AC Sheets
-
-Kota Stone & Granite
-
-SWG Pipes & CI Pipes
-
-Paints (Asian Paints)
-
-Cement & Putty (JK Cement — WhiteMaxX, WallMaxX)
-
-Each slide: product name in large serif type, one-line description, subtle icon or texture background, "Enquire" micro-CTA.
-
-Our Brand Partners — Certification Wall A clean logo grid/marquee section showcasing authorized dealership badges: AGL Tiles, Hindware, Orientbell Tiles, Asian Paints, JK Cement, Ramco (Hicem/Hilux). Style it like a "trusted by" strip — small grayscale logos that color on hover, conveying credibility at a glance.
-
-Milestones & Recognition Feature the AGL Styloscope award moment (Dubai/Phuket trip recognition) as a short editorial/photo section — "Recognized among AGL's top-performing partners nationally."
-
-Our Clients Institutional credibility section listing: MES, Indian Railways, NBCC, UPRNNL, CPWD, PWD — displayed as a clean logo/wordmark row or elegant text list, framed as "Trusted by India's leading government and infrastructure bodies."
-
-Portfolio / Gallery Masonry or slideshow gallery of site work, showroom photos, and installed products — lightbox on click.
-
-Contact / Enquiry Section Minimal contact form (Name, Phone, Product Interest, Message), plus address (Unnao Balaji Road, Jhansi, UP – 284002), phone, and embedded Google Map. Add WhatsApp quick-enquiry button (floating, bottom-right, subtle).
-
-Footer Logo mark, tagline, quick links, social icons, copyright line: "© Gupta Refractories, Gandhi Groups — Since 1965."
-
-Interaction & Motion:
-
-Smooth scroll (Lenis-style easing)
-
-Section-pinned scroll-triggered product reveals (Apple-style)
-
-Subtle fade/slide-up on section entry
-
-Hover states on product cards with slight scale + shadow lift
-
-Sticky minimal nav bar that condenses on scroll, logo mark shrinks
-
-Tone of Copy: Confident, heritage-driven, understated luxury — not salesy. Words like "trusted," "legacy," "precision," "craftsmanship," "since 1965" should recur naturally.
-
-Responsiveness: Fully responsive — on mobile, convert pinned scroll slides into swipeable/stacked cards while preserving the premium feel.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0aa4b197-6fdd-4a9e-b0ca-bf9758841b9e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 20 or newer.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
+
+The site runs without a database. In that case the admin saves edits only in your own browser (shown as "saved locally"), and visitors do not see them. Connect MongoDB to make edits public.
+
+## Environment variables
+
+Copy `.env.example` and set these. **Never commit real values.** `.env*` files are git-ignored.
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string (server only) |
+| `MONGODB_DB_NAME` | Database name, default `gupta_refractories` |
+| `ADMIN_USERNAME` | Admin login username |
+| `ADMIN_PASSWORD` | Admin login password. Use a long, random value |
+| `ADMIN_SESSION_SECRET` | Long random string used to sign the admin session cookie |
+| `VITE_SITE_URL` | Public site URL for canonical links and sitemap |
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build (Vercel output) |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format with Prettier |
+
+## Deploying to Vercel
+
+1. Import the repository in Vercel.
+2. Add the environment variables above (mark the password, session secret and Mongo URI as **Secret**).
+3. In MongoDB Atlas, allow network access from Vercel and use a database user limited to this database.
+4. Deploy. `vercel.json` sets `npm install` and `npm run build`, and the build uses the Vercel Nitro preset.
+
+## Project structure
+
+```
+src/
+  routes/       pages: home, products, product detail, admin, sitemap, robots, image serving
+  components/   site sections and UI components
+  lib/          database access, server-only MongoDB code, SEO helpers, types
+  data/         default products and testimonials used before the database has edits
+public/         favicons and static files
+```
+
+## Security notes
+
+- Admin actions require a signed, HttpOnly session cookie, checked on the server.
+- Database credentials and admin credentials are read only from environment variables on the server.
+- Use strong, unique passwords and rotate them if they are ever shared.
+
+## License
+
+All rights reserved. Content, branding and product data belong to Gupta Refractories.
